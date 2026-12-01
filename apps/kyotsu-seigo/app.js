@@ -1185,6 +1185,11 @@
     if (/^#import/.test(location.hash)) return;
     var n = dueList().length;
     if (!n || (RVP.d === rvDay() && RVP.done)) return;
+    // 出すのは 1 日 3 回まで：5 時以降・12 時以降・19 時以降にそれぞれ 1 回（夜中の 0〜4 時は前日の 19 時以降の分）
+    var h = new Date().getHours(), slot = h >= 19 || h < 5 ? 2 : h >= 12 ? 1 : 0, A = ld('cfc-rvask', {});
+    if (A.d !== rvDay()) A = { d: rvDay(), s: [] };
+    if ((A.s || []).indexOf(slot) >= 0) return;
+    A.s = (A.s || []).concat(slot); sv('cfc-rvask', A);
     $('rvaN').textContent = n;
     var L = rvLog(); $('rvaSub').textContent = L.length ? '今日はすでに ' + L.length + ' 個解きました．残りを片づけましょう．' : '';
     rvAsk.classList.add('on');
@@ -1197,7 +1202,7 @@
     var hiddenAt = 0;
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) hiddenAt = Date.now();
-      else if (hiddenAt && Date.now() - hiddenAt >= 30 * 60000) { hiddenAt = 0; askRv(); }
+      else { hiddenAt = 0; askRv(); }   // 戻ってきたとき，まだその時間帯に出していなければ出す
     });
   }
 

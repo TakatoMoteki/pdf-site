@@ -49,13 +49,13 @@
         'や，やるじゃない…今のはたまたまよね？', 'ほめてないから！ …でも，えらいとは思う', '正解よ．…ちょっと，こっち見ないでよ', 'まあまあね．次も正解したら，ほめてあげてもいいけど',
         'ふん，これくらい解けて当たり前なんだから', 'し，心配なんかしてなかったんだからね！'],
       back: ['前に間違えたとこ…ちゃんと覚えてきたんだ．…ふーん', 'やっとできたじゃない．べ，別に待ってたわけじゃないけど', 'リベンジ成功？ …まあ，認めてあげる', '苦手なとこ復習してたの，知ってるんだから．…えらいじゃない'],
-      combo: { 3: '3連続…？ ちょっと調子に乗りすぎじゃない？', 5: '5連続！ …す，すごいなんて言ってあげないんだから', 10: '10連続…もう，ずるいくらいかっこいいじゃない', 20: '20連続…！ あんたって，ほんとにバカなんだから…（すき）' },
+      combo: { 3: '3連続…？ ちょっと調子に乗りすぎじゃない？', 5: '5連続！ …す，すごいなんて言ってあげないんだから', 10: '10連続…もう，ずるいくらいかっこいいじゃない', 20: '20連続…！ あんたって，ほんとにどうしようもないんだから…（すき）' },
       comboN: '連続…まだ続ける気？ …付き合ってあげる',
-      ng: ['はぁ？ なんでそこ間違えるのよ！', 'ちょっと！ ちゃんと解説読みなさいよね', 'バカ！ …次はちゃんとやりなさいよ', 'もう…しょうがないわね．解説，一緒に読んであげる',
+      ng: ['えっ，そこ間違えたの？ …もう，しょうがないわね', 'ちょっと！ ちゃんと解説読みなさいよね', 'もう！ …次はちゃんとやりなさいよね', 'もう…しょうがないわね．解説，一緒に読んであげる',
         '間違えたからって落ち込まないでよ．…別に心配してないけど', 'ふん，そんな日もあるわよ', 'ほら，ここ大事なんだから．覚えなさいよね'],
-      hard: ['またここ！？ 何回言わせる気よ！', '2回目よ！ …覚えるまで帰さないんだから', 'もう，ほんとに世話が焼けるんだから', 'ここ，次に間違えたら許さないからね！ …たぶん'],
+      hard: ['またここ！？ …しょうがないから，もう一回いっしょに見てあげる', '2回目よ！ …覚えるまで帰さないんだから', 'もう，ほんとに世話が焼けるんだから', 'ここ，次はぜったい正解しなさいよね！ …応援してるから'],
       down: ['…ちょっと休憩しなさいよ．倒れられたら困るんだから', '疲れてるんじゃない？ べ，別に心配してるわけじゃ…', 'ほら，深呼吸．…あんたならできるって，知ってるから'],
-      night: ['こんな時間まで起きてるの！？ 早く寝なさいよ…バカ', '夜ふかしは許さないわよ．…あと1問だけね', 'しょうがないから，寝るまで付き合ってあげる'],
+      night: ['こんな時間まで起きてるの！？ 早く寝なさいよ…もう', '夜ふかしはほどほどにしなさいよ．…あと1問だけね', 'しょうがないから，寝るまで付き合ってあげる'],
       push: ['べ，別にあんたに会いたくて通知したわけじゃないんだからね！', 'ほら，復習の時間よ．忘れてないでしょうね？', 'ちょっと！ この記述，覚えてる？', '今日もやるんでしょ？ …待ってたんだから'] },
     street: { name: 'ストリート', P: '#141414', A: '#ff2e88', bg: '#fbfbfa', card: '#ffffff', soft: '#f1f1f0', line: '#d9d9d7', line2: '#141414', ink: '#141414', sub: '#5f5f5c',
       font: '"Zen Kaku Gothic New","Hiragino Sans",sans-serif', latin: '"Anton","Impact",sans-serif', fontUrl: 'Anton&family=Zen+Kaku+Gothic+New:wght@500;700;900',
@@ -170,7 +170,7 @@ try{var c=JSON.parse(localStorage.getItem("cfc-cfg")||"{}")||{},d=document.docum
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>化学ファイナルチェックお試し</title>
-<link rel="stylesheet" href="katex/katex.min.css?v=202612011211">
+<link rel="stylesheet" href="katex/katex.min.css?v=202612011245">
 <style>
 :root{--navy:#13254a;--teal:#1f4e8c;--amber:#d18f1f;--ink:#1f2328;--sub:#5b6270;--line:#e3e6ea;--line2:#cfd5dc;--bg:#f6f7f9;--card:#fff;--soft:#eef1f5;--glass:rgba(255,255,255,.97);--hd:#13254a;--onGold:#13254a;--navyD:#13254a;--ok:#1a7f4b;--ng:#c0392b;--okbg:#e8f5ee;--ngbg:#fbeceb;--fz:1}
 html[data-theme="dark"]{--ink:#e6e8ee;--sub:#9aa2b2;--line:#2c3446;--line2:#3a4357;--bg:#0f1420;--card:#171d2b;--soft:#222a3b;--glass:rgba(23,29,43,.97);--hd:#cdd9f3;--ok:#3fbf7f;--ng:#ff6b5e;--okbg:#14301f;--ngbg:#3a1b1b;--teal:#5b8fd9;--navyD:#2c5394;color-scheme:dark}
@@ -1149,7 +1149,7 @@ html[data-theme="dark"] .mkb.hin{background:#3b5aa0}
 </fieldset>
 <div id="pushSec" hidden>
 <h3>復習の通知</h3>
-<p class="note2">毎日決まった時刻（5 つまで）に，間違えた記述（復習の予定に入っている記述や苦手な記述）を通知で 1 つ出します．タップすると，その記述から復習が始まります．解いた記録はサーバーに送られません．</p>
+<p class="note2">毎日決まった時刻（5 つまで）に，間違えた記述（復習の予定に入っている記述や苦手な記述）を通知で 1 つ出します．タップすると，その記述から復習が始まります．解いた記録はサーバーに送られません．<br>パソコン・Android はブラウザで開いたままでも設定できます（ブラウザが起動しているときに届きます）．iPhone・iPad はホーム画面に追加したアイコンから設定してください．</p>
 <div id="pushTimes"></div>
 <div class="row"><button type="button" id="pushAdd">＋ 時刻を追加</button><button type="button" class="pri" id="pushOn">通知をオンにする</button></div>
 <div class="row"><button type="button" id="pushTest" hidden>テスト通知</button><button type="button" id="pushOff" hidden>通知をオフにする</button></div>
@@ -1199,15 +1199,15 @@ html[data-theme="dark"] .mkb.hin{background:#3b5aa0}
 <div class="gnav"><button type="button" id="gSkip" class="sec">スキップ</button><button type="button" id="gPrev" class="sec" hidden>← 戻る</button><button type="button" id="gNext">次へ →</button></div>
 </div></div>
 
-<script src="katex/katex.min.js?v=202612011211"></script>
-<script src="katex/mhchem.min.js?v=202612011211"></script>
+<script src="katex/katex.min.js?v=202612011245"></script>
+<script src="katex/mhchem.min.js?v=202612011245"></script>
 <script>
 /* 問題データは，開いている側（過去問／演習編）の分だけ読み込む */
 (function () { var e = false; try { e = (JSON.parse(localStorage.getItem('cfc-cfg') || '{}') || {}).src === 'ens'; } catch (x) {}
-  document.write('<script src="' + (e ? 'data_e.js' : 'data.js') + '?v=202612011211"><\/script>'); })();
+  document.write('<script src="' + (e ? 'data_e.js' : 'data.js') + '?v=202612011245"><\/script>'); })();
 </script>
-<script src="qrcode.js?v=202612011211" defer></script>
-<script src="push-config.js?v=202612011211"></script>
-<script src="app.js?v=202612011211"></script>
+<script src="qrcode.js?v=202612011245" defer></script>
+<script src="push-config.js?v=202612011245"></script>
+<script src="app.js?v=202612011245"></script>
 </body>
 </html>
