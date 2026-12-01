@@ -13,6 +13,7 @@
   // スタイル（スキン）：色に加えて，背景・カード・文字の雰囲気を変える．ライト画面専用
   var SKINS = {
     yume: { name: 'ゆめかわ', P: '#e0659f', A: '#a98fe0', bg: '#fff4fa', card: '#ffffff', soft: '#fdeaf4', line: '#f6d9e8', line2: '#efc6dc', ink: '#5d4668', sub: '#9a7ea6',
+      push: ['きらきら復習タイム ✧', '今日のひとつぶ復習 ⋆˚｡', 'ゆめかわ復習のおしらせ ♡'],
       font: '"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif', fontUrl: 'Zen+Maru+Gothic:wght@500;700;900',
       praise: ['正解〜！天才すぎ ✧', 'えらすぎ♡', 'かわいいのに強い ✦', '神ってる ✧˖°', 'その調子♡ 化学に愛されてる', 'ちゃんと覚えてるのえらい ☁︎', 'さすが〜！ときめいた♡', '完璧すぎて泣ける 🫧', '頭の中きらきらしてる ✧', '合格に一歩近づいた♡'],
       // 前に間違えた記述を正解したとき
@@ -40,7 +41,22 @@
         'また？ 今日はこの問題と私だけ見てて．ほかは見ないで', 'ノートに書いて？ 私の名前の横に♡', '何回目？ 数えてるよ．ちゃんと全部数えてるからね'],
       down: ['ちょっと休も？ 疲れてる顔も好きだけど', '何回間違えても嫌いになんてならないよ♡ 絶対離れないから', 'いったん深呼吸…私はずっとここで待ってるから', '不安になってきた…|私のこと，嫌いになってないよね？'],
       // 夜中（0〜4時）にときどき
+      push: ['ねえ，この記述おぼえてる？', '既読つけてね．今日の復習だよ♡', '会いたくなって通知しちゃった（復習）', '寝る前に私のこと思い出して♡ 1問だけ'],
       night: ['こんな時間まで勉強？ 私には「おやすみ」もくれないのに', '夜ふかしするなら通話つないだままにして♡', '寝落ちするまで見張ってるね♡ …ほんとは早く寝てほしいけど'] },
+    tsundere: { name: 'ツンデレ彼女', P: '#8c1f2e', A: '#f08a3c', bg: '#fff6f0', card: '#ffffff', soft: '#fde8df', line: '#f3d3c8', line2: '#8c1f2e', ink: '#3a2326', sub: '#9a6f6a',
+      font: '"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif', fontUrl: 'Zen+Maru+Gothic:wght@500;700;900&family=Yusei+Magic',
+      praise: ['べ，別にあんたのために正解してほしかったわけじゃないんだからね！', 'ふ，ふーん…正解じゃない．ちょっとだけ見直したかも', '正解…って，ニヤニヤしないでよ！', '当然でしょ．私が教えたんだから',
+        'や，やるじゃない…今のはたまたまよね？', 'ほめてないから！ …でも，えらいとは思う', '正解よ．…ちょっと，こっち見ないでよ', 'まあまあね．次も正解したら，ほめてあげてもいいけど',
+        'ふん，これくらい解けて当たり前なんだから', 'し，心配なんかしてなかったんだからね！'],
+      back: ['前に間違えたとこ…ちゃんと覚えてきたんだ．…ふーん', 'やっとできたじゃない．べ，別に待ってたわけじゃないけど', 'リベンジ成功？ …まあ，認めてあげる', '苦手なとこ復習してたの，知ってるんだから．…えらいじゃない'],
+      combo: { 3: '3連続…？ ちょっと調子に乗りすぎじゃない？', 5: '5連続！ …す，すごいなんて言ってあげないんだから', 10: '10連続…もう，ずるいくらいかっこいいじゃない', 20: '20連続…！ あんたって，ほんとにバカなんだから…（すき）' },
+      comboN: '連続…まだ続ける気？ …付き合ってあげる',
+      ng: ['はぁ？ なんでそこ間違えるのよ！', 'ちょっと！ ちゃんと解説読みなさいよね', 'バカ！ …次はちゃんとやりなさいよ', 'もう…しょうがないわね．解説，一緒に読んであげる',
+        '間違えたからって落ち込まないでよ．…別に心配してないけど', 'ふん，そんな日もあるわよ', 'ほら，ここ大事なんだから．覚えなさいよね'],
+      hard: ['またここ！？ 何回言わせる気よ！', '2回目よ！ …覚えるまで帰さないんだから', 'もう，ほんとに世話が焼けるんだから', 'ここ，次に間違えたら許さないからね！ …たぶん'],
+      down: ['…ちょっと休憩しなさいよ．倒れられたら困るんだから', '疲れてるんじゃない？ べ，別に心配してるわけじゃ…', 'ほら，深呼吸．…あんたならできるって，知ってるから'],
+      night: ['こんな時間まで起きてるの！？ 早く寝なさいよ…バカ', '夜ふかしは許さないわよ．…あと1問だけね', 'しょうがないから，寝るまで付き合ってあげる'],
+      push: ['べ，別にあんたに会いたくて通知したわけじゃないんだからね！', 'ほら，復習の時間よ．忘れてないでしょうね？', 'ちょっと！ この記述，覚えてる？', '今日もやるんでしょ？ …待ってたんだから'] },
     street: { name: 'ストリート', P: '#141414', A: '#ff2e88', bg: '#fbfbfa', card: '#ffffff', soft: '#f1f1f0', line: '#d9d9d7', line2: '#141414', ink: '#141414', sub: '#5f5f5c',
       font: '"Zen Kaku Gothic New","Hiragino Sans",sans-serif', latin: '"Anton","Impact",sans-serif', fontUrl: 'Anton&family=Zen+Kaku+Gothic+New:wght@500;700;900',
       praise: ['NICE. 正解，強すぎ', 'BOOM. 余裕', 'ガチ正解', 'さすがすぎる'] },
@@ -89,6 +105,7 @@
       if (c.down >= 3 && sk.down && c.down % 3 === 0) return pick(sk.down);
       return pick(sk.ng);
     },
+    pushTitles: function (k) { var sk = SKINS[k]; return sk && sk.push ? sk.push : null; },
     praise: function () { var k = document.documentElement.getAttribute('data-skin'), sk = SKINS[k]; return sk ? sk.praise[Math.floor(Math.random() * sk.praise.length)].split('|').join(' ') : ''; },
     apply: function (cfg) {
       var de = document.documentElement, st = de.style;
@@ -153,7 +170,7 @@ try{var c=JSON.parse(localStorage.getItem("cfc-cfg")||"{}")||{},d=document.docum
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>化学ファイナルチェックお試し</title>
-<link rel="stylesheet" href="katex/katex.min.css?v=202611230540">
+<link rel="stylesheet" href="katex/katex.min.css?v=202612011211">
 <style>
 :root{--navy:#13254a;--teal:#1f4e8c;--amber:#d18f1f;--ink:#1f2328;--sub:#5b6270;--line:#e3e6ea;--line2:#cfd5dc;--bg:#f6f7f9;--card:#fff;--soft:#eef1f5;--glass:rgba(255,255,255,.97);--hd:#13254a;--onGold:#13254a;--navyD:#13254a;--ok:#1a7f4b;--ng:#c0392b;--okbg:#e8f5ee;--ngbg:#fbeceb;--fz:1}
 html[data-theme="dark"]{--ink:#e6e8ee;--sub:#9aa2b2;--line:#2c3446;--line2:#3a4357;--bg:#0f1420;--card:#171d2b;--soft:#222a3b;--glass:rgba(23,29,43,.97);--hd:#cdd9f3;--ok:#3fbf7f;--ng:#ff6b5e;--okbg:#14301f;--ngbg:#3a1b1b;--teal:#5b8fd9;--navyD:#2c5394;color-scheme:dark}
@@ -734,6 +751,9 @@ html[data-skin="yume"] .res .praise{display:table;margin:6px 0 0}
 /* ---- スタイル共通 */
 html[data-skin] body{font-family:var(--skin-font)}
 html[data-skin] .cv-en{font-family:var(--skin-latin)}
+.pushrow{align-items:center;gap:6px;margin:0 0 6px}.pushrow .pdel{min-width:0;padding:6px 11px;margin-left:4px}.pushrow select{border:1px solid var(--line2);border-radius:8px;padding:7px 8px;font-size:15px;background:var(--card);color:var(--ink);font-family:inherit}.pushrow span{font-size:14px;color:var(--sub)}
+#pushMsg.bad{color:#c0392b}
+.cfgb #pushSec button:disabled,.cfgb #pushSec select:disabled{opacity:.45}
 /* メンヘラ彼女（地雷系：黒×ピンク，ハート，リボン，連投LINE） */
 html[data-skin="menhera"] body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M12 16c-2-3-7-2-7 2 0 3 4 5 7 8 3-3 7-5 7-8 0-4-5-5-7-2z' fill='%23c595e8' fill-opacity='.45'/%3E%3Cpath d='M36 40c-1.4-2.1-5-1.4-5 1.4 0 2.1 2.8 3.5 5 5.6 2.2-2.1 5-3.5 5-5.6 0-2.8-3.6-3.5-5-1.4z' fill='%232a1f27' fill-opacity='.22'/%3E%3Cpath d='M36 6l-1.6 3 2.2 2-2.2 3' stroke='%232a1f27' stroke-opacity='.0' fill='none'/%3E%3C/svg%3E");background-size:48px 48px}
 html[data-skin="menhera"] .card,html[data-skin="menhera"] .chc,html[data-skin="menhera"] .act,html[data-skin="menhera"] .tsec .tgrp,html[data-skin="menhera"] .dcard,html[data-skin="menhera"] .result{border:1.5px solid var(--line2);border-radius:16px;box-shadow:4px 4px 0 #d8b6f0}
@@ -753,6 +773,22 @@ html[data-skin="menhera"] .res .praise,html[data-skin="menhera"] .dv .praise{dis
 html[data-skin="menhera"] .res .praise.pm+.praise.pm,html[data-skin="menhera"] .dv .praise.pm+.praise.pm{margin-top:3px}
 @keyframes mhIn{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){html[data-skin="menhera"] .praise{animation:none}}
+/* ツンデレ彼女（ワインレッド×クリーム，赤面の「///」と怒りマーク） */
+html[data-skin="tsundere"] body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='8' cy='8' r='2.2' fill='%23f2b8a8' fill-opacity='.7'/%3E%3Cpath d='M30 31c-1.3-2-4.6-1.3-4.6 1.3 0 2 2.6 3.3 4.6 5.3 2-2 4.6-3.3 4.6-5.3 0-2.6-3.3-3.3-4.6-1.3z' fill='%238c1f2e' fill-opacity='.14'/%3E%3C/svg%3E");background-size:40px 40px}
+html[data-skin="tsundere"] .card,html[data-skin="tsundere"] .chc,html[data-skin="tsundere"] .act,html[data-skin="tsundere"] .tsec .tgrp,html[data-skin="tsundere"] .dcard,html[data-skin="tsundere"] .result{border:1.5px solid var(--line2);border-radius:12px;box-shadow:4px 4px 0 #f6c9b8}
+html[data-skin="tsundere"] .chc.on{box-shadow:4px 4px 0 var(--gold)}
+html[data-skin="tsundere"] .reveal,html[data-skin="tsundere"] .dnext,html[data-skin="tsundere"] .go-run,html[data-skin="tsundere"] .chbtn,html[data-skin="tsundere"] .nbar .sbtn,html[data-skin="tsundere"] .seg{border-radius:999px}
+html[data-skin="tsundere"] .chsec .sech::after{content:" 💢"}
+html[data-skin="tsundere"] .cv-en{color:var(--navy)}
+html[data-skin="tsundere"] .cv-en em{color:var(--gold);font-family:"Yusei Magic",var(--skin-font)}
+html[data-skin="tsundere"] .praise{background:#fff;color:#8c1f2e;border:2px solid #8c1f2e;border-radius:14px;padding:5px 13px;font-size:13.5px;line-height:1.55;font-weight:400;font-family:"Yusei Magic",var(--skin-font);position:relative;animation:tdIn .3s ease-out both}
+html[data-skin="tsundere"] .praise::after{content:"///";position:absolute;right:-26px;top:50%;transform:translateY(-50%) skewX(-12deg);font-size:12px;font-weight:700;color:#ef7f9a;letter-spacing:-1px;font-family:var(--skin-font)}
+html[data-skin="tsundere"] .praise.ngp{background:#8c1f2e;color:#fff6f0}
+html[data-skin="tsundere"] .praise.ngp::after{content:"💢";color:inherit;transform:translateY(-50%);right:-28px;font-size:15px}
+html[data-skin="tsundere"] .praise.pm:not(.plast)::after{content:none}
+html[data-skin="tsundere"] .res .praise,html[data-skin="tsundere"] .dv .praise{display:table;margin:6px 34px 0 0}
+@keyframes tdIn{0%{opacity:0;transform:scale(.9) rotate(-2deg)}60%{transform:scale(1.04) rotate(1deg)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html[data-skin="tsundere"] .praise{animation:none}}
 /* ゆめかわ */
 html[data-skin="yume"] body{background-color:var(--bg);background-image:radial-gradient(#f7c6df 1.2px,transparent 1.5px),radial-gradient(#d9ccf6 1.2px,transparent 1.5px);background-size:26px 26px,26px 26px;background-position:0 0,13px 13px}
 html[data-skin="yume"] .card,html[data-skin="yume"] .chc,html[data-skin="yume"] .act,html[data-skin="yume"] .tsec .tgrp,html[data-skin="yume"] .dcard,html[data-skin="yume"] .result{border-radius:20px;border-width:1.5px}
@@ -816,6 +852,7 @@ html[data-skin="yume"] .kpv-go,html[data-skin="yume"] .kpv-ch,html[data-skin="yu
 html[data-skin="yume"] .kpv-bd{background-image:radial-gradient(#f7c6df 1.2px,transparent 1.5px),radial-gradient(#d9ccf6 1.2px,transparent 1.5px);background-size:20px 20px;background-position:0 0,10px 10px}
 html[data-skin="k1"] .kpv-bd{background-image:linear-gradient(90deg,rgba(168,200,232,.2) 50%,transparent 50%),linear-gradient(rgba(168,200,232,.2) 50%,transparent 50%);background-size:16px 16px}
 html[data-skin="menhera"] .kpv-card{border:1.5px solid #2a1f27;border-radius:14px;box-shadow:2px 2px 0 #dcc6f3}html[data-skin="menhera"] .kpv-go,html[data-skin="menhera"] .kpv-ch,html[data-skin="menhera"] .kpv-sb{border-radius:999px}html[data-skin="menhera"] .kpv-bd{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M11 15c-2-3-7-2-7 2 0 3 4 5 7 8 3-3 7-5 7-8 0-4-5-5-7-2z' fill='%23d8b6f0' fill-opacity='.55'/%3E%3Cpath d='M33 37c-1.3-2-4.6-1.3-4.6 1.3 0 2 2.6 3.3 4.6 5.3 2-2 4.6-3.3 4.6-5.3 0-2.6-3.3-3.3-4.6-1.3z' fill='%232a1f27' fill-opacity='.12'/%3E%3C/svg%3E");background-size:34px 34px}
+html[data-skin="tsundere"] .kpv-card{border:1.5px solid #8c1f2e;border-radius:12px;box-shadow:2px 2px 0 #f6c9b8}html[data-skin="tsundere"] .kpv-go,html[data-skin="tsundere"] .kpv-ch,html[data-skin="tsundere"] .kpv-sb{border-radius:999px}html[data-skin="tsundere"] .kpv-bd{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='8' cy='8' r='2.2' fill='%23f2b8a8' fill-opacity='.7'/%3E%3Cpath d='M30 31c-1.3-2-4.6-1.3-4.6 1.3 0 2 2.6 3.3 4.6 5.3 2-2 4.6-3.3 4.6-5.3 0-2.6-3.3-3.3-4.6-1.3z' fill='%238c1f2e' fill-opacity='.14'/%3E%3C/svg%3E");background-size:32px 32px}
 html[data-skin="street"] .kpv-card{border:1.5px solid #141414;border-radius:3px;box-shadow:3px 3px 0 var(--gold)}
 html[data-skin="street"] .kpv-go,html[data-skin="street"] .kpv-ch,html[data-skin="street"] .kpv-sb{border-radius:3px}
 html[data-skin="street"] .kpv-hd b{font-family:var(--skin-latin);letter-spacing:.02em}
@@ -1110,6 +1147,15 @@ html[data-theme="dark"] .mkb.hin{background:#3b5aa0}
 </div>
 <div class="row" style="margin-top:8px"><button type="button" id="oshiReset">元の見た目（スタンダード・紺 × 金）に戻す</button></div>
 </fieldset>
+<div id="pushSec" hidden>
+<h3>復習の通知</h3>
+<p class="note2">毎日決まった時刻（5 つまで）に，間違えた記述（復習の予定に入っている記述や苦手な記述）を通知で 1 つ出します．タップすると，その記述から復習が始まります．解いた記録はサーバーに送られません．</p>
+<div id="pushTimes"></div>
+<div class="row"><button type="button" id="pushAdd">＋ 時刻を追加</button><button type="button" class="pri" id="pushOn">通知をオンにする</button></div>
+<div class="row"><button type="button" id="pushTest" hidden>テスト通知</button><button type="button" id="pushOff" hidden>通知をオフにする</button></div>
+<p class="note2" id="pushState"></p>
+<p class="msg" id="pushMsg"></p>
+</div>
 <h3>ニックネーム</h3>
 <input id="nick" type="text" maxlength="12" placeholder="12文字まで" autocomplete="off" style="width:100%;border:1px solid var(--line2);border-radius:8px;padding:9px 11px;font-size:15px;background:var(--card);color:var(--ink);font-family:inherit">
 <p class="note2">成績画面に表示されます（ランキングは準備中）．下の「記録の引き継ぎ」で別の端末に移すと，ニックネームも同じ人として引き継がれます．本名は使わないでください．</p>
@@ -1153,14 +1199,15 @@ html[data-theme="dark"] .mkb.hin{background:#3b5aa0}
 <div class="gnav"><button type="button" id="gSkip" class="sec">スキップ</button><button type="button" id="gPrev" class="sec" hidden>← 戻る</button><button type="button" id="gNext">次へ →</button></div>
 </div></div>
 
-<script src="katex/katex.min.js?v=202611230540"></script>
-<script src="katex/mhchem.min.js?v=202611230540"></script>
+<script src="katex/katex.min.js?v=202612011211"></script>
+<script src="katex/mhchem.min.js?v=202612011211"></script>
 <script>
 /* 問題データは，開いている側（過去問／演習編）の分だけ読み込む */
 (function () { var e = false; try { e = (JSON.parse(localStorage.getItem('cfc-cfg') || '{}') || {}).src === 'ens'; } catch (x) {}
-  document.write('<script src="' + (e ? 'data_e.js' : 'data.js') + '?v=202611230540"><\/script>'); })();
+  document.write('<script src="' + (e ? 'data_e.js' : 'data.js') + '?v=202612011211"><\/script>'); })();
 </script>
-<script src="qrcode.js?v=202611230540" defer></script>
-<script src="app.js?v=202611230540"></script>
+<script src="qrcode.js?v=202612011211" defer></script>
+<script src="push-config.js?v=202612011211"></script>
+<script src="app.js?v=202612011211"></script>
 </body>
 </html>

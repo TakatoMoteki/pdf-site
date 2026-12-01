@@ -14,6 +14,18 @@
   // 過去問（kako）／演習編＝予想問題（ens）．どちらも「化学／化学基礎」のコースに従う
   var SRC = 'kako';
   try { if ((JSON.parse(localStorage.getItem('cfc-cfg') || '{}') || {}).src === 'ens') SRC = 'ens'; } catch (e) {}
+  // 通知から開いたとき（?r=記述&s=出典）は，その記述の出典に切り替える
+  var NOTIF = null;
+  try {
+    var qp = new URLSearchParams(location.search);
+    if (qp.get('r') !== null) {
+      NOTIF = { k: qp.get('r'), s: qp.get('s') };
+      if (NOTIF.s === 'ens' || NOTIF.s === 'kako') {
+        SRC = NOTIF.s;
+        var c0 = JSON.parse(localStorage.getItem('cfc-cfg') || '{}') || {}; c0.src = SRC; localStorage.setItem('cfc-cfg', JSON.stringify(c0));
+      }
+    }
+  } catch (e) {}
   function chIn(n) { return COURSE === 'chem' || n <= KISO; }
   function inC(it) { return chIn(it.ch); }
   function firstCh() { for (var i = 1; i <= 10; i++) if (chIn(i)) return i; return 1; }
@@ -1325,6 +1337,7 @@
     var ub = $('undoBtn');
     if (bk && bk.d) { var dt = new Date(bk.t); ub.hidden = false; ub.textContent = '「' + bk.why + '」の前の記録に戻す（' + (dt.getMonth() + 1) + '/' + dt.getDate() + ' ' + dt.getHours() + ':' + ('0' + dt.getMinutes()).slice(-2) + '）'; }
     else ub.hidden = true;
+    if (typeof pushUI === 'function') { pushUI(); pushMsg(''); }
     cfg.classList.add('on');
   }
   $('goCfg').onclick = openCfg;
@@ -1812,9 +1825,211 @@
     var nn = $('newsNote'); if (nn) { nn.hidden = true; try { localStorage.setItem('cfc-news', 'ens2'); } catch (e) { } }   // 新しい人にはお知らせを出さない（ガイドで紹介）
     setTimeout(openG, 350);
   })();
+
+  // ================================================================ 復習の通知（毎日決まった時刻に，間違えた記述を1つ）
+  // 通知の中身は端末の中で組み立てる：間違えた記述の一覧を IndexedDB に書き出し，Service Worker が読む．
+  // サーバー（Cloudflare Workers）に送るのは通知の宛先と時刻だけで，解いた記録は送らない．
+  var PUSH = window.CFC_PUSH || null;
+  function idb(fn) {
+    return new Promise(function (ok, ng) {
+      if (!window.indexedDB) return ng('no idb');
+      var rq = indexedDB.open('cfc-push', 1);
+      rq.onupgradeneeded = function () { rq.result.createObjectStore('kv'); };
+      rq.onerror = function () { ng(rq.error); };
+      rq.onsuccess = function () {
+        var db = rq.result, tx = db.transaction('kv', 'readwrite');
+        fn(tx.objectStore('kv'));
+        tx.oncomplete = function () { db.close(); ok(); }; tx.onerror = function () { db.close(); ng(tx.error); };
+      };
+    });
+  }
+  var SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '+': '⁺', '-': '⁻', 'n': 'ⁿ', '(': '⁽', ')': '⁾' };
+  var SUB = { '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉', '+': '₊', '-': '₋', 'n': 'ₙ', '(': '₍', ')': '₎' };
+  function mapc(t, m) { return t.split('').map(function (c) { return m[c] || c; }).join(''); }
+  function arg(s, i) {   // s[i] が { なら対応する } までの中身
+    if (s.charAt(i) !== '{') return { v: s.charAt(i), e: i + 1 };
+    var d = 0;
+    for (var j = i; j < s.length; j++) { if (s[j] === '{') d++; else if (s[j] === '}' && --d === 0) return { v: s.slice(i + 1, j), e: j + 1 }; }
+    return { v: s.slice(i + 1), e: s.length };
+  }
+  function cePlain(x) {
+    x = x.replace(/\\bond\{([^}]*)\}/g, '$1').replace(/<=>/g, ' ⇄ ').replace(/->/g, ' → ').replace(/\{\}/g, '');
+    x = x.replace(/\^\{([^}]*)\}|\^([0-9]*[+-]|[0-9]+)/g, function (m, a, b) { return mapc(a !== undefined ? a : b, SUP); });
+    x = x.replace(/([A-Za-z\)\]])([0-9]+)/g, function (m, a, b) { return a + mapc(b, SUB); });
+    x = x.replace(/([A-Za-z0-9\)\]₀-₉])([+-])(?=\s|$|\])/g, function (m, a, b) { return a + SUP[b]; });
+    return x.replace(/\s+/g, ' ');
+  }
+  function texPlain(s) {
+    var o = '', i = 0;
+    while (i < s.length) {
+      var c = s.charAt(i);
+      if (c === '\\') {
+        var m = /^\\([A-Za-z]+|.)/.exec(s.slice(i)), cmd = m ? m[1] : '';
+        i += m ? m[0].length : 1;
+        if (/^[A-Za-z]/.test(cmd)) while (s.charAt(i) === ' ') i++;   // 命令のあとの空白は無視（TeX と同じ）
+        if (cmd === 'ce') { var a = arg(s, i); o += cePlain(a.v); i = a.e; }
+        else if (cmd === 'frac' || cmd === 'dfrac') { var p = arg(s, i), q = arg(s, p.e); o += texPlain(p.v) + '/' + texPlain(q.v); i = q.e; }
+        else if (cmd === 'sqrt') { var r = arg(s, i); o += '√' + texPlain(r.v); i = r.e; }
+        else if (/^(mathrm|text|underline|mathit|mathbf|textbf|boldsymbol)$/.test(cmd)) { var u = arg(s, i); o += texPlain(u.v); i = u.e; }
+        else o += ({ times: '×', Delta: 'Δ', to: '→', longrightarrow: '→', rightarrow: '→', cdots: '⋯', alpha: 'α', beta: 'β', gamma: 'γ', varepsilon: 'ε', pi: 'π', mu: 'μ', ',': ' ', ' ': ' ', ';': ' ', degree: '°' })[cmd] || '';
+      } else if (c === '^' || c === '_') {
+        var g = arg(s, i + 1); o += mapc(texPlain(g.v), c === '^' ? SUP : SUB); i = g.e;
+      } else if (c === '{' || c === '}') i++;
+      else { o += c; i++; }
+    }
+    return o;
+  }
+  function plain(h) {
+    var d = document.createElement('div');
+    d.innerHTML = String(h || '').replace(/<rt>[\s\S]*?<\/rt>/g, '').replace(/<br\s*\/?>/g, ' ')
+      .replace(/<span class="m">([\s\S]*?)<\/span>/g, function (m, t) { var e = document.createElement('div'); e.innerHTML = t; return esc(texPlain(e.textContent)); });
+    return d.textContent.replace(/\s+/g, ' ').trim();
+  }
+  function stmText(o) {
+    var t = (o.b || []).filter(function (b) { return b.t === 'p'; }).map(function (b) { return plain(b.h); }).join(' ');
+    return t.length > 130 ? t.slice(0, 128) + '…' : t;
+  }
+  // 通知に出す記述：復習の予定に入っている記述（予定日の近い順）→ 苦手な記述
+  function pushList() {
+    var t = today(), seen = {}, L = [];
+    Object.keys(RV).filter(function (k) { return k.charAt(0) === 's' && SBY[k.slice(2)]; })
+      .sort(function (a, b) { return RV[a][1] - RV[b][1]; })
+      .forEach(function (k) { var o = SBY[k.slice(2)]; if (inC(o.it) && !seen[o.k]) { seen[o.k] = 1; L.push(o); } });
+    weakList().forEach(function (o) { if (!seen[o.k]) { seen[o.k] = 1; L.push(o); } });
+    return L.map(function (o) { return { k: o.k, l: o.l || '', t: stmText(o), d: RV['s:' + o.k] ? RV['s:' + o.k][1] <= t : false }; })
+      .filter(function (x) { return x.t; }).slice(0, 40);
+  }
+  function pushExport() {
+    if (!PUSH || !CFG.push || !CFG.push.on) return;
+    var sk = document.documentElement.getAttribute('data-skin'), ttl = window.CFC_OSHI && CFC_OSHI.pushTitles ? CFC_OSHI.pushTitles(sk) : null;
+    var rec = { items: pushList(), ts: Date.now(), course: COURSE };
+    idb(function (st) { st.put(rec, 'list-' + SRC); st.put(ttl || [], 'titles'); }).catch(function () {});
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) pushExport(); });
+  window.addEventListener('pagehide', pushExport);
+  function b64uToU8(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+  function pushPost(path, body) {
+    return fetch(PUSH.url.replace(/\/$/, '') + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); });
+  }
+  function pushCan() {
+    if (!('serviceWorker' in navigator) || !window.PushManager || !window.Notification)
+      return isIOS() && !standalone() ? 'ios' : 'no';
+    return '';
+  }
+  var MAXT = 5;
+  function ptimes() { var P = CFG.push || {}; return P.times && P.times.length ? P.times.slice() : [[21, 0]]; }
+  function hm(t) { return t[0] + ':' + ('0' + t[1]).slice(-2); }
+  function pushRows(ts, dis) {
+    var box = $('pushTimes'), hs = '', ms = '';
+    for (var h = 0; h < 24; h++) hs += '<option value="' + h + '">' + h + '</option>';
+    [0, 15, 30, 45].forEach(function (m) { ms += '<option value="' + m + '">' + ('0' + m).slice(-2) + '</option>'; });
+    box.innerHTML = ts.map(function (t, i) {
+      return '<div class="row pushrow" data-i="' + i + '"><select class="ph" aria-label="時"' + (dis ? ' disabled' : '') + '>' + hs + '</select><span>時</span>' +
+        '<select class="pm" aria-label="分"' + (dis ? ' disabled' : '') + '>' + ms + '</select><span>分</span>' +
+        (ts.length > 1 ? '<button type="button" class="pdel" aria-label="この時刻を消す">×</button>' : '') + '</div>';
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('.pushrow'), function (r, i) { r.querySelector('.ph').value = String(ts[i][0]); r.querySelector('.pm').value = String(ts[i][1]); });
+    $('pushAdd').hidden = ts.length >= MAXT || !!dis;
+  }
+  function readRows() {
+    var out = [], seen = {};
+    Array.prototype.forEach.call($('pushTimes').querySelectorAll('.pushrow'), function (r) {
+      var t = [+r.querySelector('.ph').value, +r.querySelector('.pm').value], k = t[0] * 60 + t[1];
+      if (!seen[k]) { seen[k] = 1; out.push(t); }
+    });
+    return out.sort(function (a, b) { return a[0] * 60 + a[1] - b[0] * 60 - b[1]; });
+  }
+  function pushUI() {
+    var box = $('pushSec'); if (!box) return;
+    box.hidden = !PUSH;
+    if (!PUSH) return;
+    var P = CFG.push || {}, on = !!P.on, why = pushCan();
+    pushRows(ptimes(), !!why);
+    $('pushOn').textContent = on ? '時刻を保存' : '通知をオンにする';
+    $('pushOn').disabled = !!why;
+    $('pushOff').hidden = $('pushTest').hidden = !on;
+    $('pushState').textContent = why === 'ios' ? 'iPhone・iPad では，下の「ホーム画面に追加」をしてから，ホーム画面のアイコンで開くと設定できます（iOS 16.4 以降）．' :
+      why === 'no' ? 'このブラウザは通知に対応していません．' :
+      on ? '✓ 毎日 ' + ptimes().map(hm).join('・') + ' に通知します．' : '';
+  }
+  function pushMsg(t, bad) { var m = $('pushMsg'); m.textContent = t; m.classList.toggle('bad', !!bad); }
+  (function setupPush() {
+    if (!$('pushTimes')) return;
+    $('pushTimes').addEventListener('click', function (e) {
+      if (!e.target.classList.contains('pdel')) return;
+      var ts = readRowsRaw(); ts.splice(+e.target.parentNode.dataset.i, 1); pushRows(ts);
+    });
+    function readRowsRaw() {
+      return Array.prototype.map.call($('pushTimes').querySelectorAll('.pushrow'), function (r) { return [+r.querySelector('.ph').value, +r.querySelector('.pm').value]; });
+    }
+    $('pushAdd').onclick = function () {
+      var ts = readRowsRaw(); if (ts.length >= MAXT) return;
+      var last = ts[ts.length - 1] || [19, 0];
+      ts.push([(last[0] + 2) % 24, last[1]]); pushRows(ts);
+    };
+    $('pushOn').onclick = function () {
+      var b = this, ts = readRows();
+      b.disabled = true; pushMsg('設定しています…');
+      Notification.requestPermission().then(function (p) {
+        if (p !== 'granted') throw new Error('perm');
+        return navigator.serviceWorker.ready;
+      }).then(function (reg) {
+        return reg.pushManager.getSubscription().then(function (s) { return s || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uToU8(PUSH.key) }); });
+      }).then(function (sub) {
+        return pushPost('/sub', { id: (CFG.push || {}).id, sub: sub.toJSON(), times: ts, tz: -new Date().getTimezoneOffset() });
+      }).then(function (j) {
+        var was = CFG.push && CFG.push.on;
+        CFG.push = { on: true, times: ts, id: j.id }; sv('cfc-cfg', CFG);
+        pushExport(); pushUI(); pushMsg(was ? '通知の時刻を保存しました．' : '通知をオンにしました．「テスト通知」で届くか確かめられます．');
+      }).catch(function (e) {
+        pushMsg(String(e && e.message) === 'perm' ? '通知が許可されませんでした．端末の設定で，このアプリ（またはサイト）の通知を許可してください．' :
+          '設定できませんでした．電波のよいところでもう一度お試しください．', true);
+      }).then(function () { b.disabled = false; });
+    };
+    $('pushOff').onclick = function () {
+      var id = (CFG.push || {}).id;
+      CFG.push = { on: false, times: readRows() }; sv('cfc-cfg', CFG); pushUI();
+      pushMsg('通知をオフにしました．');
+      if (id) pushPost('/unsub', { id: id }).catch(function () {});
+      navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (s) { if (s) s.unsubscribe(); }).catch(function () {});
+    };
+    $('pushTest').onclick = function () {
+      var b = this; b.disabled = true; pushExport(); pushMsg('送っています…');
+      setTimeout(function () {
+        pushPost('/test', { id: (CFG.push || {}).id }).then(function () { pushMsg('テスト通知を送りました．数秒〜1分ほどで届きます．'); })
+          .catch(function () { pushMsg('送れませんでした．いったん「通知をオフにする」→ もう一度オンにしてください．', true); })
+          .then(function () { b.disabled = false; });
+      }, 300);
+    };
+    // 端末側で通知の許可や購読が消えていたら，オフの表示に戻す
+    if (PUSH && CFG.push && CFG.push.on && !pushCan()) {
+      navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (s) {
+        if (!s || Notification.permission !== 'granted') { CFG.push.on = false; sv('cfc-cfg', CFG); pushUI(); }
+      }).catch(function () {});
+    }
+    pushExport();
+  })();
+  // 通知をタップして開いたとき：その記述から，今日の復習をまとめて解く
+  function startNotif(k) {
+    var L = [k].concat(dueList().filter(function (e) { return e.t === 's' && e.k !== k; }).map(function (e) { return e.k; })).slice(0, 10);
+    L = L.filter(function (x) { return SBY[x]; });
+    if (!L.length) { startReview(); return; }
+    startSes(L.map(function (x) { return { t: 's', k: x }; }), '通知から復習');
+  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (e) {
+    var d = e.data || {}; if (d.t !== 'cfc-review') return;
+    if (d.s && d.s !== SRC) { location.href = location.pathname + '?r=' + encodeURIComponent(d.k || '') + '&s=' + d.s; return; }
+    Array.prototype.forEach.call(document.querySelectorAll('.setup.on'), function (x) { x.classList.remove('on'); });
+    if (d.k) startNotif(d.k); else startReview();
+  });
   fromHash();
   render();
   updRev();
+  if (NOTIF) {
+    history.replaceState(null, '', location.pathname + location.hash);
+    setTimeout(function () { if (NOTIF.k) startNotif(NOTIF.k); else startReview(); }, 50);
+  }
   function checkImport() {
     if (!/^#import=/.test(location.hash)) return;
     var code = decodeURIComponent(location.hash.slice(8));
