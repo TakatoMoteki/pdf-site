@@ -170,7 +170,7 @@ try{var c=JSON.parse(localStorage.getItem("ifc-cfg")||"{}")||{},d=document.docum
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>情報Ⅰファイナルチェックお試し</title>
-<link rel="stylesheet" href="katex/katex.min.css?v=202612052300">
+<link rel="stylesheet" href="katex/katex.min.css?v=202612052345">
 <style>
 :root{--navy:#13254a;--teal:#1f4e8c;--amber:#d18f1f;--ink:#1f2328;--sub:#5b6270;--line:#e3e6ea;--line2:#cfd5dc;--bg:#f6f7f9;--card:#fff;--soft:#eef1f5;--glass:rgba(255,255,255,.97);--hd:#13254a;--onGold:#13254a;--navyD:#13254a;--ok:#1a7f4b;--ng:#c0392b;--okbg:#e8f5ee;--ngbg:#fbeceb;--fz:1}
 html[data-theme="dark"]{--ink:#e6e8ee;--sub:#9aa2b2;--line:#2c3446;--line2:#3a4357;--bg:#0f1420;--card:#171d2b;--soft:#222a3b;--glass:rgba(23,29,43,.97);--hd:#cdd9f3;--ok:#3fbf7f;--ng:#ff6b5e;--okbg:#14301f;--ngbg:#3a1b1b;--teal:#5b8fd9;--navyD:#2c5394;color-scheme:dark}
@@ -965,7 +965,7 @@ html[data-theme="dark"]{--gr-bg:#2a1a1f;--gr-bd:#553039;--gr-ac:#f0a6b6;--gr-bb:
 .tab,.tab.g-kiso{grid-column:span 3}
 .tab .kb2{display:none}
 @media (max-width:619px){.tab .tn{width:17px;height:17px;font-size:10.5px}}
-#fsrc [data-f="center"],label[hidden],.course[hidden]{display:none!important}
+body:not(.ens) .ctr-only,label[hidden],.course[hidden]{display:none!important}
 header.cover::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M0 .5H48M.5 0V48' fill='none' stroke='%23e6e9ef' stroke-width='1'/%3E%3Cpath d='M12 12H30V30H40' fill='none' stroke='%23d5d9e1' stroke-width='1'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%23d5d9e1'/%3E%3Ccircle cx='40' cy='30' r='2' fill='%23d5d9e1'/%3E%3C/svg%3E");background-size:48px 48px}
 </style>
 </head>
@@ -979,7 +979,7 @@ header.cover::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http
 <div class="cv-rule"></div>
 <h1>情報Ⅰ<small>ファイナルチェック</small></h1>
 <p class="cv-sub">共通テスト「情報Ⅰ」　正誤問題の分野別整理</p>
-<div class="course srcsw" id="srcsw" hidden role="group" aria-label="問題の種類"><button type="button" data-s="kako"><b>過去問</b><small>共テ・センター　正誤問題</small></button><button type="button" data-s="ens"><b>演習編</b><small>予想問題　基礎・理論・無機・有機</small></button></div>
+<div class="course srcsw" id="srcsw" role="group" aria-label="問題の種類"><button type="button" data-s="kako"><b>過去問</b><small>共通テスト　正誤問題</small></button><button type="button" data-s="ens"><b>演習編</b><small>予想問題　教科書の全範囲</small></button></div>
 <div class="course" id="course" hidden role="group" aria-label="コース"><button type="button" data-c="chem"><b>化学</b><small>化学基礎＋化学　全10章</small></button><button type="button" data-c="kiso"><b>化学基礎</b><small>化学基礎のみ　第1〜4章</small></button></div>
 <div class="today" id="todayBox">
 <div class="td-top"><span class="td-l">今日</span><span class="td-n"><b id="tdN">0</b> / <select id="tdGoalSel" aria-label="1日の目標"><option value="10">10</option><option value="20">20</option><option value="30">30</option><option value="50">50</option><option value="100">100</option></select> 問</span><span class="td-k" id="tdK" hidden></span><span class="td-s" id="tdS"></span></div>
@@ -993,7 +993,7 @@ header.cover::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http
 <button type="button" class="act" id="goStats"><span class="ai">📊</span><span><b>成績</b><small>章別・単元別</small></span></button>
 <button type="button" class="act" id="goCfg"><span class="ai">⚙️</span><span><b>設定</b><small>文字・画面・引き継ぎ</small></span></button>
 </div>
-<div class="bknote news" id="newsNote" hidden><span class="bki">📘</span><span class="bkt"><b>NEW　演習編に化学基礎</b>演習編（共通テストの出題を分析した予想問題）に，化学基礎の 61 問を追加しました．上の「演習編」に切り替え，「化学／化学基礎」でコースを選べます．記録や復習は過去問と別に管理されます．</span><span class="bkb"><button type="button" id="newsGo">演習編を開く</button><button type="button" id="newsX" class="sec">閉じる</button></span></div>
+<div class="bknote news" id="newsNote" hidden><span class="bki">📘</span><span class="bkt"><b>NEW　演習編（予想問題）</b>教科書の全範囲から，共通テストの出題を踏まえて作った予想問題を追加しました．上の「演習編」に切り替えると解けます．記録や復習は過去問と別に管理されます．</span><span class="bkb"><button type="button" id="newsGo">演習編を開く</button><button type="button" id="newsX" class="sec">閉じる</button></span></div>
 <div class="bknote" id="bkNote" hidden><span class="bki">💾</span><span class="bkt"><b>記録のバックアップ</b><span id="bkText"></span></span><span class="bkb"><button type="button" id="bkGo">書き出す</button><button type="button" id="bkLater" class="sec">あとで</button></span></div>
 <div class="cv-band"></div>
 </div></header>
@@ -1013,7 +1013,7 @@ header.cover::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http
 <div class="tagon2" id="tagon2" hidden></div>
 </div>
 <div class="filters">
-<div class="fg"><span class="fl">出典</span><div class="seg" id="fsrc"><button type="button" data-f="all" class="on">すべて</button><button type="button" data-f="kyotsu">共テ</button><button type="button" data-f="center" hidden>センター</button></div></div>
+<div class="fg"><span class="fl">出典</span><div class="seg" id="fsrc"><button type="button" data-f="all" class="on">すべて</button><button type="button" data-f="kyotsu">共テ</button><button type="button" data-f="center" class="ctr-only">センター</button></div></div>
 <div class="fg"><span class="fl">表示</span><div class="seg" id="fst"><button type="button" data-f="all" class="on">すべて</button><button type="button" data-f="ng">×だけ</button><button type="button" data-f="un">未チェック</button><button type="button" data-f="w2">×2回以上</button></div></div>
 <span class="stat" id="stat"></span>
 
@@ -1034,7 +1034,7 @@ header.cover::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http
 <fieldset><legend>出典</legend><div class="opts">
 <label><input type="radio" name="src" value="all" checked><span>すべて</span></label>
 <label><input type="radio" name="src" value="kyotsu"><span>共通テスト</span></label>
-<label hidden><input type="radio" name="src" value="center"><span>センター試験</span></label>
+<label class="ctr-only"><input type="radio" name="src" value="center"><span>センター試験</span></label>
 </div></fieldset>
 <fieldset><legend>対象</legend><div class="opts">
 <label><input type="radio" name="tgt" value="all" checked><span>すべて</span></label>
@@ -1088,7 +1088,7 @@ header.cover::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http
 <fieldset><legend>出典</legend><div class="opts">
 <label><input type="radio" name="dsrc" value="all" checked><span>すべて</span></label>
 <label><input type="radio" name="dsrc" value="kyotsu"><span>共通テスト</span></label>
-<label hidden><input type="radio" name="dsrc" value="center"><span>センター試験</span></label>
+<label class="ctr-only"><input type="radio" name="dsrc" value="center"><span>センター試験</span></label>
 </div></fieldset>
 <fieldset><legend>単元</legend><div class="opts"><select id="dtag" style="border:1px solid var(--line2);border-radius:7px;padding:7px 10px;font-size:14px;background:var(--card);color:var(--ink);max-width:100%"><option value="">すべての単元</option></select></div></fieldset>
 <fieldset><legend>対象</legend><div class="opts">
@@ -1190,7 +1190,7 @@ header.cover::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http
 <div class="gbody" id="gBody">
 <div class="gpg on"><div class="gic">👋</div><h2>ようこそ</h2><p>共通テスト「情報Ⅰ」の<b>正誤問題</b>を，記述ごとに ○× で判定しながら解いていくサイトです．</p><p class="gsm">登録は不要．記録はこの端末に保存されます．</p></div>
 <div class="gpg"><div class="gic">✏️</div><h2>解き方</h2><div class="gdemo"><span class="glb">①</span><span class="gtx">記述</span><span class="gb o">○</span><span class="gb x on">×</span></div><p>各記述が正しければ <b>○</b>，誤りを含めば <b>×</b> をタップして「<b>答え合わせ</b>」．</p><p class="gsm">押し間違えたら，答え合わせのあとに出る「<b>↩ 取り消す</b>」で記録を戻せます．</p></div>
-<div class="gpg"><div class="gic">🗂️</div><h2>問題の選び方</h2><ul><li><b>分野を選ぶ</b>・<b>#単元から選ぶ</b>：一覧で解く</li><li><b>演習モード</b>：ランダム出題．タイマーも使えます</li><li><b>一問一答</b>：記述を1つずつテンポよく</li></ul></div>
+<div class="gpg"><div class="gic">🗂️</div><h2>問題の選び方</h2><ul><li><b>分野を選ぶ</b>・<b>#単元から選ぶ</b>：一覧で解く</li><li><b>演習モード</b>：ランダム出題．タイマーも使えます</li><li><b>一問一答</b>：記述を1つずつテンポよく</li><li><b>過去問／演習編</b>：教科書の全範囲から作った予想問題にも切り替えられます</li></ul></div>
 <div class="gpg"><div class="gic">🔁</div><h2>くり返して覚える</h2><p>間違えた記述は，<b>翌日 → 3日後 → 1週間後</b>に「<b>今日の復習</b>」で出てきます．</p><p>ホームの「<b>今日</b>」で，1日の目標・連続日数・<b>苦手な記述</b>をチェックできます．</p></div>
 <div class="gpg"><div class="gic">🎨</div><h2>自分好みに</h2><p>「<b>設定</b>」で文字の大きさや，<b>推し色</b>・スタイルを変えられます．</p><p class="gsm">機種変更のときは，設定の「記録の引き継ぎ」で記録を移せます．この使い方は設定からいつでも見られます．</p></div>
 </div>
@@ -1198,14 +1198,14 @@ header.cover::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http
 <div class="gnav"><button type="button" id="gSkip" class="sec">スキップ</button><button type="button" id="gPrev" class="sec" hidden>← 戻る</button><button type="button" id="gNext">次へ →</button></div>
 </div></div>
 
-<script src="katex/katex.min.js?v=202612052300"></script>
-<script src="katex/mhchem.min.js?v=202612052300"></script>
+<script src="katex/katex.min.js?v=202612052345"></script>
+<script src="katex/mhchem.min.js?v=202612052345"></script>
 <script>
 /* 問題データは，開いている側（過去問／演習編）の分だけ読み込む */
 (function () { var e = false; try { e = (JSON.parse(localStorage.getItem('ifc-cfg') || '{}') || {}).src === 'ens'; } catch (x) {}
-  document.write('<script src="' + (e ? 'data_e.js' : 'data.js') + '?v=202612052300"><\/script>'); })();
+  document.write('<script src="' + (e ? 'data_e.js' : 'data.js') + '?v=202612052345"><\/script>'); })();
 </script>
-<script src="qrcode.js?v=202612052300" defer></script>
-<script src="app.js?v=202612052300"></script>
+<script src="qrcode.js?v=202612052345" defer></script>
+<script src="app.js?v=202612052345"></script>
 </body>
 </html>

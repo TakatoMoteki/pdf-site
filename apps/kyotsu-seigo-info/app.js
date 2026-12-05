@@ -871,7 +871,7 @@
     if (searchOpen && !qtags.length && !qtext) { closeSearch(true); render(); return; }
     render();
   }
-  var TGRP = [['情報社会', 0, 5, 'kiso'], ['デザイン・表現', 5, 9, 'riron'], ['コンピュータ', 9, 13, 'muki'], ['ネットワーク・データ', 13, TAGS.length, 'yuki']];
+  var TGRP = [['情報社会', 0, 7, 'kiso'], ['デザイン・表現', 7, 11, 'riron'], ['コンピュータ', 11, 15, 'muki'], ['ネットワーク・データ', 15, TAGS.length, 'yuki']];
   function tagCounts() { var c = TAGS.map(function () { return 0; }); D.forEach(function (it) { if (inC(it)) (it.tg || []).forEach(function (i) { c[i]++; }); }); return c; }
   (function buildTagSel() {
     var w = $('tagwrap'); if (!w) return;
@@ -1781,7 +1781,7 @@
         var lg = x.closest('fieldset') && x.closest('fieldset').querySelector('legend'); if (lg) lg.textContent = 'マーク';
       });
       var fl = document.querySelector('#fsrc') && document.querySelector('#fsrc').parentNode.querySelector('.fl'); if (fl) fl.textContent = 'マーク';
-      var it0 = $('introP'); if (it0) it0.innerHTML = '演習編：共通テスト（2021〜2026年度）の出題を分析した<b>予想問題</b>（' + (COURSE === 'kiso' ? '化学基礎' : '化学基礎・理論・無機・有機') + '）　全<span id="nAll"></span>問．各記述を ○× で判定してから「答え合わせ」．<br><small>頻出：共通テストで\u20093\u2009題以上出題されているテーマ／未出題：共通テストの正誤問題としてはまだ出題されていないテーマ</small>';
+      var it0 = $('introP'); if (it0) it0.innerHTML = '演習編：教科書の全範囲から，共通テスト「情報Ⅰ」の出題を踏まえて作った<b>予想問題</b>　全<span id="nAll"></span>問．各記述を ○× で判定してから「答え合わせ」．<br><small>頻出：2025・2026年度の共通テスト（本試・追試の4回）で2回以上出題されたテーマ／未出題：共通テストの正誤問題としてはまだ出題されていないテーマ</small>';
       var cs = document.querySelector('.cv-sub'); if (cs) cs.textContent = '演習編　共通テスト対策の予想問題';
     }
     var n = $('nAll'); if (n) n.textContent = D.filter(inC).length;
