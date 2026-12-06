@@ -17,6 +17,13 @@
   }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function chLabel(w) { var c = G[w].c; return '第' + c + '章　' + CH[c - 1]; }
+  // 教科書のページ・別名（さくいんの「→」など）
+  function meta(w) {
+    var g = G[w], h = '';
+    if (g.p) h += '<span class="tpg">教科書 p.' + esc(g.p) + '</span>';
+    if (g.a && g.a.length) h += '<span class="tal">別名：' + g.a.map(esc).join('，') + '</span>';
+    return h ? '<div class="tmeta">' + h + '</div>' : '';
+  }
   // 定義・補足・例・図（シートと用語集で共通）
   var NI = 0;
   function body(w) {
@@ -79,7 +86,7 @@
     cur = w;
     document.getElementById('tsT').textContent = w;
     document.getElementById('tsC').textContent = chLabel(w);
-    document.getElementById('tsB').innerHTML = body(w);
+    document.getElementById('tsB').innerHTML = meta(w) + body(w);
     bmLabel();
     ts.querySelector('.tsbox').scrollTop = 0;
     open(ts);
@@ -95,7 +102,7 @@
   // ---------------------------------------------------- 用語集
   var gs = sheet('glossSheet', '用語集',
     '<div class="tshd"><h2>用語集</h2><button type="button" class="tsx" id="gsX" aria-label="閉じる">×</button></div>' +
-    '<input type="search" id="gsQ" placeholder="用語・説明で探す　例：圧縮，DNS" autocomplete="off" enterkeyhint="search">' +
+    '<input type="search" id="gsQ" placeholder="用語・説明で探す　例：圧縮，DNS，グラデーション" autocomplete="off" enterkeyhint="search">' +
     '<div class="gsf" id="gsF"></div><p class="gsn" id="gsN"></p><div id="gsL"></div>');
   var gf = 'all';
   var fl = [['all', 'すべて'], ['1', '第1章'], ['2', '第2章'], ['3', '第3章'], ['4', '第4章'], ['bm', '★ しおり']];
@@ -115,7 +122,7 @@
       var g = G[w];
       if (gf === 'bm' && !isBm(w)) return false;
       if (gf !== 'all' && gf !== 'bm' && String(g.c) !== gf) return false;
-      if (q && (w + plain(g.d) + plain(g.s) + plain(g.x)).indexOf(q) < 0) return false;
+      if (q && (w + (g.a || []).join(' ') + plain(g.d) + plain(g.s) + plain(g.x)).toLowerCase().indexOf(q.toLowerCase()) < 0) return false;
       return true;
     });
     document.getElementById('gsN').textContent = L.length + ' 語' + (gf === 'bm' && !L.length ? '　用語のシートの「しおりに追加」で集められます' : '');
@@ -124,7 +131,7 @@
       var hd = '';
       if (G[w].c !== c && gf !== 'bm' && !q) { c = G[w].c; hd = '<div class="gsh">' + chLabel(w) + '</div>'; }
       return hd + '<article class="gcard" data-term="' + esc(w) + '"><button type="button" class="gbm' + (isBm(w) ? ' on' : '') + '" aria-label="しおり" aria-pressed="' + isBm(w) + '"></button>' +
-        '<h3>' + esc(w) + '</h3>' + body(w) + '</article>';
+        '<h3>' + esc(w) + '</h3>' + meta(w) + body(w) + '</article>';
     }).join('');
   }
   document.getElementById('gsL').onclick = function (e) {

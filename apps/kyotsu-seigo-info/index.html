@@ -170,7 +170,7 @@ try{var c=JSON.parse(localStorage.getItem("ifc-cfg")||"{}")||{},d=document.docum
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>情報Ⅰファイナルチェックお試し</title>
-<link rel="stylesheet" href="katex/katex.min.css?v=202612060100">
+<link rel="stylesheet" href="katex/katex.min.css?v=202612061100">
 <style>
 :root{--navy:#13254a;--teal:#1f4e8c;--amber:#d18f1f;--ink:#1f2328;--sub:#5b6270;--line:#e3e6ea;--line2:#cfd5dc;--bg:#f6f7f9;--card:#fff;--soft:#eef1f5;--glass:rgba(255,255,255,.97);--hd:#13254a;--onGold:#13254a;--navyD:#13254a;--ok:#1a7f4b;--ng:#c0392b;--okbg:#e8f5ee;--ngbg:#fbeceb;--fz:1}
 html[data-theme="dark"]{--ink:#e6e8ee;--sub:#9aa2b2;--line:#2c3446;--line2:#3a4357;--bg:#0f1420;--card:#171d2b;--soft:#222a3b;--glass:rgba(23,29,43,.97);--hd:#cdd9f3;--ok:#3fbf7f;--ng:#ff6b5e;--okbg:#14301f;--ngbg:#3a1b1b;--teal:#5b8fd9;--navyD:#2c5394;color-scheme:dark}
@@ -979,6 +979,9 @@ html[data-theme="dark"] .tchip{border-color:var(--hd);color:var(--hd)}
 .tshd h2{flex:1;margin:0;font-size:22px}
 .tsx{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--hd);background:var(--card);color:var(--hd);font-size:20px;cursor:pointer}
 .tsch{font-size:13px;font-weight:700;color:var(--sub);margin:2px 0 6px}
+.tmeta{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+.tmeta span{font-size:12px;border-radius:6px;padding:2px 8px;background:var(--soft);color:var(--sub)}
+.tmeta .tpg{font-weight:700;color:var(--hd)}
 .tdef{font-size:16px;margin:4px 0 8px;color:var(--ink)}
 .tul{margin:0 0 4px;padding-left:1.3em;font-size:15px;line-height:1.75}
 .tul li{margin:2px 0}
@@ -1036,7 +1039,7 @@ header.cover::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http
 <button type="button" class="act" id="goReview"><span class="ai">🔁</span><span><b>今日の復習</b><small id="revSub">間違えた記述</small></span><span class="bdg" id="revN"></span></button>
 <button type="button" class="act" id="goStats"><span class="ai">📊</span><span><b>成績</b><small>章別・単元別</small></span></button>
 <button type="button" class="act" id="goCfg"><span class="ai">⚙️</span><span><b>設定</b><small>文字・画面・引き継ぎ</small></span></button>
-<button type="button" class="act actw" id="goGloss"><span class="ai">📖</span><span><b>用語集</b><small><span id="glossN"></span>　定義・補足・例　しおり</small></span></button>
+<button type="button" class="act actw" id="goGloss"><span class="ai">📖</span><span><b>用語集</b><small><span id="glossN"></span>　教科書のさくいん対応　しおり</small></span></button>
 </div>
 <div class="bknote news" id="newsNote" hidden><span class="bki">📘</span><span class="bkt"><b>NEW　演習編（予想問題）</b>教科書の全範囲から，共通テストの出題を踏まえて作った予想問題を追加しました．上の「演習編」に切り替えると解けます．記録や復習は過去問と別に管理されます．</span><span class="bkb"><button type="button" id="newsGo">演習編を開く</button><button type="button" id="newsX" class="sec">閉じる</button></span></div>
 <div class="bknote" id="bkNote" hidden><span class="bki">💾</span><span class="bkt"><b>記録のバックアップ</b><span id="bkText"></span></span><span class="bkb"><button type="button" id="bkGo">書き出す</button><button type="button" id="bkLater" class="sec">あとで</button></span></div>
@@ -1243,16 +1246,16 @@ header.cover::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http
 <div class="gnav"><button type="button" id="gSkip" class="sec">スキップ</button><button type="button" id="gPrev" class="sec" hidden>← 戻る</button><button type="button" id="gNext">次へ →</button></div>
 </div></div>
 
-<script src="katex/katex.min.js?v=202612060100"></script>
-<script src="katex/mhchem.min.js?v=202612060100"></script>
+<script src="katex/katex.min.js?v=202612061100"></script>
+<script src="katex/mhchem.min.js?v=202612061100"></script>
 <script>
 /* 問題データは，開いている側（過去問／演習編）の分だけ読み込む */
 (function () { var e = false; try { e = (JSON.parse(localStorage.getItem('ifc-cfg') || '{}') || {}).src === 'ens'; } catch (x) {}
-  document.write('<script src="' + 'data.js' + '?v=202612060100"><\/script>'); })();
+  document.write('<script src="' + 'data.js' + '?v=202612061100"><\/script>'); })();
 </script>
-<script src="qrcode.js?v=202612060100" defer></script>
-<script src="app.js?v=202612060100"></script>
-<script src="gloss.js?v=202612060100"></script>
-<script src="terms.js?v=202612060100"></script>
+<script src="qrcode.js?v=202612061100" defer></script>
+<script src="app.js?v=202612061100"></script>
+<script src="gloss.js?v=202612061100"></script>
+<script src="terms.js?v=202612061100"></script>
 </body>
 </html>
