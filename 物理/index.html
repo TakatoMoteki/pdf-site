@@ -99,7 +99,7 @@ applyTheme(localStorage.getItem('pdf-site-theme')||(window.matchMedia('(prefers-
 var _tt=document.getElementById('theme-toggle');if(_tt)_tt.addEventListener('click',function(){applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');});
 var PW_KEY="pw_物理";function checkAuth(){if(sessionStorage.getItem(PW_KEY)!=="ok"){location.href="../";return false;}return true;}
 if(!checkAuth())throw new Error('auth');
-var EXTRA_LINKS=[{name:"情報Ⅰファイナルチェックお試し",desc:"情報Ⅰ 過去問43題・予想問題46題",url:"../apps/kyotsu-seigo-info/",cls:"fc",icon:"I"}];
+var EXTRA_LINKS=[{name:"情報Ⅰファイナルチェックお試し",desc:"情報Ⅰ 過去問43題・予想問題64題",url:"../apps/kyotsu-seigo-info/",cls:"fc",icon:"I"}];
 function extraCards(){return EXTRA_LINKS.map(function(l){return'<a class="cat-card'+(l.cls?' '+l.cls:'')+'" href="'+l.url+'"><div class="cat-idx">'+(l.icon||'★')+'</div><div class="cat-info"><div class="cat-name">'+l.name+'</div><div class="cat-count">'+l.desc+'</div></div><div class="cat-arrow">→</div></a>';}).join('');}
 var allSubs = [];
 async function load(){var el=document.getElementById('cats');var extra=extraCards();try{var res=await fetch('../filelist.json?'+Date.now());var text=await res.text();var data=JSON.parse(text.normalize('NFC'));var folder=data.folders.find(function(f){return f.name==='物理'.normalize('NFC');});if(!folder||!folder.subs||folder.subs.length===0){el.innerHTML=extra||'<div class="empty">カテゴリがありません</div>';return;}allSubs=folder.subs;renderCats(allSubs, extra);}catch(e){el.innerHTML=extra+'<div class="empty">読み込み失敗</div>';}}

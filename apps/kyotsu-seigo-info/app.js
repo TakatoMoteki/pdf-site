@@ -547,7 +547,7 @@
   segs('fsrc', function (f) { fsrc = f; });
   segs('fst', function (f) { fst = f; });
   function pass(it, f) {
-    return f === 'all' || (f === 'kyotsu' && !it.e) || (f === 'center' && !!it.e) || (f === 'ng' && marks[it.id] === 'n') ||
+    return f === 'all' || (f === 'kyotsu' && !it.e) || (f === 'center' && !!it.e) || (f === 'hin' && hasMk(it, '頻出')) || (f === 'mi' && hasMk(it, '未出題')) || (f === 'ng' && marks[it.id] === 'n') ||
       (f === 'un' && !marks[it.id]) || (f === 'ngun' && marks[it.id] !== 'y') || (f === 'w2' && qW(it.id) >= 2);
   }
   function stat() {
@@ -556,7 +556,7 @@
     var ng = all.filter(function (it) { return marks[it.id] === 'n'; }).length;
     document.getElementById('stat').innerHTML = '<b class="y">○' + ok + '</b>　<b class="n">×' + ng + '</b>　／' + all.length + '問';
     // 出典・表示ボタンの件数
-    ['all', 'kyotsu', 'center'].forEach(function (f) {
+    ['all', 'kyotsu', 'center', 'hin', 'mi'].forEach(function (f) {
       var b = document.querySelector('#fsrc button[data-f="' + f + '"]');
       var n = all.filter(function (it) { return pass(it, f) && pass(it, fst); }).length;
       b.dataset.label = b.dataset.label || b.textContent;
@@ -608,7 +608,7 @@
     ses = null;
     if (searching()) return renderSearch();
     // センターの問題がない章では「センター」を選べないので，すべてに戻す
-    if (fsrc === 'center' && !D.some(function (it) { return it.ch === ch && pass(it, 'center'); })) {
+    if (fsrc !== 'all' && !D.some(function (it) { return it.ch === ch && pass(it, fsrc); })) {
       fsrc = 'all';
       Array.prototype.forEach.call(document.querySelectorAll('#fsrc button'), function (y) { y.classList.toggle('on', y.dataset.f === 'all'); });
     }
@@ -768,6 +768,8 @@
   function $(id) { return document.getElementById(id); }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   window.CFC_toast = function (m) { toast(m); };
+  window.CFC_goTo = function (id) { goTo(id); };
+  window.CFC_run = function (ids) { startRun(ids, 0); };
   function toast(msg) {
     var t = $('toast');
     if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); }

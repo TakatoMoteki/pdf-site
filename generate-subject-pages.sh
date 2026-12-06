@@ -157,7 +157,7 @@ for subject_dir in "$PDFS_DIR"/*/; do
   if [ "$subject" = "化学" ]; then
     EXTRA_LINKS_JS='[{name:"化学ファイナルチェックお試し",desc:"化学・化学基礎 368題",url:"../apps/kyotsu-seigo/",cls:"fc",icon:"C"}]'
   elif [ "$subject" = "物理" ]; then
-    EXTRA_LINKS_JS='[{name:"情報Ⅰファイナルチェックお試し",desc:"情報Ⅰ 過去問43題・予想問題46題",url:"../apps/kyotsu-seigo-info/",cls:"fc",icon:"I"}]'
+    EXTRA_LINKS_JS='[{name:"情報Ⅰファイナルチェックお試し",desc:"情報Ⅰ 過去問43題・予想問題64題",url:"../apps/kyotsu-seigo-info/",cls:"fc",icon:"I"}]'
   else
     EXTRA_LINKS_JS='[]'
   fi

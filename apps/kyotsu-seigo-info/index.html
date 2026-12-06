@@ -170,7 +170,7 @@ try{var c=JSON.parse(localStorage.getItem("ifc-cfg")||"{}")||{},d=document.docum
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>情報Ⅰファイナルチェックお試し</title>
-<link rel="stylesheet" href="katex/katex.min.css?v=202612061100">
+<link rel="stylesheet" href="katex/katex.min.css?v=202612061600">
 <style>
 :root{--navy:#13254a;--teal:#1f4e8c;--amber:#d18f1f;--ink:#1f2328;--sub:#5b6270;--line:#e3e6ea;--line2:#cfd5dc;--bg:#f6f7f9;--card:#fff;--soft:#eef1f5;--glass:rgba(255,255,255,.97);--hd:#13254a;--onGold:#13254a;--navyD:#13254a;--ok:#1a7f4b;--ng:#c0392b;--okbg:#e8f5ee;--ngbg:#fbeceb;--fz:1}
 html[data-theme="dark"]{--ink:#e6e8ee;--sub:#9aa2b2;--line:#2c3446;--line2:#3a4357;--bg:#0f1420;--card:#171d2b;--soft:#222a3b;--glass:rgba(23,29,43,.97);--hd:#cdd9f3;--ok:#3fbf7f;--ng:#ff6b5e;--okbg:#14301f;--ngbg:#3a1b1b;--teal:#5b8fd9;--navyD:#2c5394;color-scheme:dark}
@@ -979,6 +979,8 @@ html[data-theme="dark"] .tchip{border-color:var(--hd);color:var(--hd)}
 .tshd h2{flex:1;margin:0;font-size:22px}
 .tsx{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--hd);background:var(--card);color:var(--hd);font-size:20px;cursor:pointer}
 .tsch{font-size:13px;font-weight:700;color:var(--sub);margin:2px 0 6px}
+.dncl .dl{display:block;white-space:pre-wrap;padding-left:3.3em;text-indent:-3.3em}
+.dncl{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86em;line-height:1.75;background:var(--soft);border:1px solid var(--line,rgba(0,0,0,.08));border-radius:10px;padding:10px 12px;margin:6px 0;-webkit-overflow-scrolling:touch}
 .tmeta{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
 .tmeta span{font-size:12px;border-radius:6px;padding:2px 8px;background:var(--soft);color:var(--sub)}
 .tmeta .tpg{font-weight:700;color:var(--hd)}
@@ -997,6 +999,38 @@ html[data-theme="dark"] .tbm2{border-color:var(--hd);color:var(--hd)}
 .gsf button{border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:36px;font:13px/1.2 inherit;cursor:pointer}
 .gsf button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .gsn{font-size:12px;color:var(--sub);margin:4px 2px 8px}
+.gsq{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#gsQz{border:1.5px solid var(--navy);background:var(--card);color:var(--navy);border-radius:999px;padding:6px 14px;min-height:36px;font:700 13px/1.2 inherit;cursor:pointer;flex:none}
+html[data-theme="dark"] #gsQz{border-color:var(--hd);color:var(--hd)}
+.tmeta .tst{background:transparent;border:1px solid var(--line2)}
+.tmeta .tst.weak{border-color:#d9534f;color:#c0392b;font-weight:700}
+html[data-theme="dark"] .tmeta .tst.weak{color:#ff8a80;border-color:#ff8a80}
+.trel{margin-top:14px;border-top:1px solid var(--line2);padding-top:10px}
+.trel h4{font-size:13px;color:var(--sub);margin:0 0 6px}
+.trn{font-size:12px;color:var(--sub);margin:0}
+.trl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.trl button{width:100%;text-align:left;display:flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 10px;min-height:42px;font:14px/1.35 inherit;cursor:pointer}
+.trl b{flex:none;color:var(--hd);font-size:13px}
+.trb{flex:none;font-size:11px;border-radius:5px;padding:1px 6px;background:var(--soft);color:var(--sub)}
+.trb.e{background:#5b4a9c;color:#fff}
+.trrun{width:100%;margin-top:8px;min-height:44px;border-radius:12px;border:1.5px solid var(--navy);background:var(--card);color:var(--navy);font:700 14px/1.2 inherit;cursor:pointer}
+html[data-theme="dark"] .trrun{border-color:var(--hd);color:var(--hd)}
+.qzh{font-size:13px;font-weight:700;color:var(--sub);margin:0 0 10px}
+.qzq{font-size:17px;line-height:1.7;margin:0 0 6px;padding:12px 14px;background:var(--soft);border-radius:12px}
+.qzl{font-size:12px;color:var(--sub);margin:4px 2px 10px}
+.qzc{display:grid;gap:8px}
+.qzc button{min-height:50px;border-radius:12px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink);font:700 16px/1.3 inherit;cursor:pointer;padding:8px 12px}
+.qzc button.ok{border-color:#2e8b57;background:#e8f6ee;color:#1e6b41}
+.qzc button.ng{border-color:#d9534f;background:#fdecea;color:#b03a2e}
+html[data-theme="dark"] .qzc button.ok{background:#173a28;color:#9fe0b9}
+html[data-theme="dark"] .qzc button.ng{background:#3d1d1b;color:#ffb3ab}
+.qzc button:disabled{opacity:1;cursor:default}
+.qzr{font-weight:700;font-size:16px;margin:14px 0 4px}
+.qzr.ok{color:#2e8b57}.qzr.ng{color:#c0392b}
+.qzx{font-size:14px;line-height:1.7;margin:0;color:var(--ink)}
+.qzs{font-size:15px;margin:6px 0 12px}.qzs b{font-size:34px;color:var(--hd)}
+.qzm{display:flex;flex-wrap:wrap;gap:8px}
+.qzp{font-weight:700}
 .gsh{font-size:13px;font-weight:700;color:var(--hd);margin:16px 2px 8px;padding-left:8px;border-left:4px solid var(--gold)}
 .gcard{position:relative;border:1px solid var(--line);border-radius:14px;padding:14px 16px 12px;margin:0 0 12px;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.05)}
 .gcard h3{margin:0 44px 4px 0;font-size:19px;color:var(--hd)}
@@ -1039,13 +1073,13 @@ header.cover::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http
 <button type="button" class="act" id="goReview"><span class="ai">🔁</span><span><b>今日の復習</b><small id="revSub">間違えた記述</small></span><span class="bdg" id="revN"></span></button>
 <button type="button" class="act" id="goStats"><span class="ai">📊</span><span><b>成績</b><small>章別・単元別</small></span></button>
 <button type="button" class="act" id="goCfg"><span class="ai">⚙️</span><span><b>設定</b><small>文字・画面・引き継ぎ</small></span></button>
-<button type="button" class="act actw" id="goGloss"><span class="ai">📖</span><span><b>用語集</b><small><span id="glossN"></span>　教科書のさくいん対応　しおり</small></span></button>
+<button type="button" class="act actw" id="goGloss"><span class="ai">📖</span><span><b>用語集</b><small><span id="glossN"></span>　さくいん対応・苦手・暗記モード</small></span></button>
 </div>
 <div class="bknote news" id="newsNote" hidden><span class="bki">📘</span><span class="bkt"><b>NEW　演習編（予想問題）</b>教科書の全範囲から，共通テストの出題を踏まえて作った予想問題を追加しました．上の「演習編」に切り替えると解けます．記録や復習は過去問と別に管理されます．</span><span class="bkb"><button type="button" id="newsGo">演習編を開く</button><button type="button" id="newsX" class="sec">閉じる</button></span></div>
 <div class="bknote" id="bkNote" hidden><span class="bki">💾</span><span class="bkt"><b>記録のバックアップ</b><span id="bkText"></span></span><span class="bkb"><button type="button" id="bkGo">書き出す</button><button type="button" id="bkLater" class="sec">あとで</button></span></div>
 <div class="cv-band"></div>
 </div></header>
-<div class="intro"><p id="introP">共通テスト「情報Ⅰ」2025〜2026年度（本試・追試）の過去問をもとにした正誤問題と，教科書の全範囲から作った予想問題　全<span id="nAll">89</span>問（記述 379）．各記述を ○× で判定してから「答え合わせ」．<br><small>予想問題の印　頻出：2025・2026年度の共通テスト（本試・追試の4回）で2回以上出題されたテーマ／未出題：まだ出題されていないテーマ</small></p>
+<div class="intro"><p id="introP">共通テスト「情報Ⅰ」2025〜2026年度（本試・追試）の過去問をもとにした正誤問題と，教科書の全範囲から作った予想問題　全<span id="nAll">107</span>問（記述 469）．各記述を ○× で判定してから「答え合わせ」．<br><small>予想問題の印　頻出：2025・2026年度の共通テスト（本試・追試の4回）で2回以上出題されたテーマ／未出題：まだ出題されていないテーマ</small></p>
 <details><summary>（改）とある問題について</summary>見出しに（改）とある問題は，元の問題の選択肢や関連事項をもとに記述を作り直し，各記述に ○× をつける形式にした改題です．誤りを含む記述の数は問題ごとにばらばらです．</details></div>
 <section class="chsec"><div class="sech">分野を選ぶ</div><div class="chgrid" id="chgrid"></div></section>
 <section class="chsec tsec" id="tsec"><div class="sech">#単元から選ぶ<small>章をまたいで，単元ごとに問題を集めます．いくつでも選べます</small></div><div id="tagwrap"></div></section>
@@ -1061,7 +1095,7 @@ header.cover::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http
 <div class="tagon2" id="tagon2" hidden></div>
 </div>
 <div class="filters">
-<div class="fg"><span class="fl">出典</span><div class="seg" id="fsrc"><button type="button" data-f="all" class="on">すべて</button><button type="button" data-f="kyotsu">過去問</button><button type="button" data-f="center">予想</button></div></div>
+<div class="fg"><span class="fl">出典</span><div class="seg" id="fsrc"><button type="button" data-f="all" class="on">すべて</button><button type="button" data-f="kyotsu">過去問</button><button type="button" data-f="center">予想</button><button type="button" data-f="hin">頻出</button><button type="button" data-f="mi">未出題</button></div></div>
 <div class="fg"><span class="fl">表示</span><div class="seg" id="fst"><button type="button" data-f="all" class="on">すべて</button><button type="button" data-f="ng">×だけ</button><button type="button" data-f="un">未チェック</button><button type="button" data-f="w2">×2回以上</button></div></div>
 <span class="stat" id="stat"></span>
 
@@ -1172,7 +1206,7 @@ header.cover::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http
 </div></fieldset>
 <fieldset id="oshiSet"><legend>着せ替え</legend>
 <div class="kpv" id="kisePv" aria-hidden="true">
-<div class="kpv-hd"><b>情報Ⅰファイナルチェック</b><span>正誤問題 89題</span></div>
+<div class="kpv-hd"><b>情報Ⅰファイナルチェック</b><span>正誤問題 107題</span></div>
 <div class="kpv-bd">
 <div class="kpv-row"><span class="kpv-ch"><i>4</i><small class="kb2 g-yuki">データ</small>情報通信ネットワークとデータの活用</span><span class="kpv-sb">⌕</span></div>
 <div class="kpv-card">
@@ -1246,16 +1280,16 @@ header.cover::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http
 <div class="gnav"><button type="button" id="gSkip" class="sec">スキップ</button><button type="button" id="gPrev" class="sec" hidden>← 戻る</button><button type="button" id="gNext">次へ →</button></div>
 </div></div>
 
-<script src="katex/katex.min.js?v=202612061100"></script>
-<script src="katex/mhchem.min.js?v=202612061100"></script>
+<script src="katex/katex.min.js?v=202612061600"></script>
+<script src="katex/mhchem.min.js?v=202612061600"></script>
 <script>
 /* 問題データは，開いている側（過去問／演習編）の分だけ読み込む */
 (function () { var e = false; try { e = (JSON.parse(localStorage.getItem('ifc-cfg') || '{}') || {}).src === 'ens'; } catch (x) {}
-  document.write('<script src="' + 'data.js' + '?v=202612061100"><\/script>'); })();
+  document.write('<script src="' + 'data.js' + '?v=202612061600"><\/script>'); })();
 </script>
-<script src="qrcode.js?v=202612061100" defer></script>
-<script src="app.js?v=202612061100"></script>
-<script src="gloss.js?v=202612061100"></script>
-<script src="terms.js?v=202612061100"></script>
+<script src="qrcode.js?v=202612061600" defer></script>
+<script src="app.js?v=202612061600"></script>
+<script src="gloss.js?v=202612061600"></script>
+<script src="terms.js?v=202612061600"></script>
 </body>
 </html>
