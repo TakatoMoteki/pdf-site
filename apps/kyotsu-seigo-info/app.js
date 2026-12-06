@@ -14,7 +14,7 @@
   try { if ((JSON.parse(localStorage.getItem('ifc-cfg') || '{}') || {}).course === 'kiso') COURSE = 'kiso'; } catch (e) {}
   // 過去問（kako）／演習編＝予想問題（ens）．どちらも「化学／化学基礎」のコースに従う
   var SRC = 'kako';
-  try { if ((JSON.parse(localStorage.getItem('ifc-cfg') || '{}') || {}).src === 'ens') SRC = 'ens'; } catch (e) {}
+  // 情報Ⅰ版は過去問と予想問題をまとめて扱うので，SRC は常に kako
   // 通知から開いたとき（?r=記述&s=出典）は，その記述の出典に切り替える
   var NOTIF = null;
   try {
@@ -30,7 +30,7 @@
   function chIn(n) { return COURSE === 'chem' || n <= KISO; }
   function inC(it) { return chIn(it.ch); }
   function firstCh() { for (var i = 1; i <= 10; i++) if (chIn(i)) return i; return 1; }
-  var D = window.CFC_DATA.filter(function (it) { return SRC === 'ens' ? !!it.e : !it.e; });
+  var D = window.CFC_DATA;   // 過去問と予想問題（"e":1）をまとめて扱う
   // 問題の出典の表示（過去問は年度と試験名，演習編は冊子の番号と題名）
   function lbl(it) { return it.e ? it.q : it.y + '年度 ' + it.ex; }
   function lbl2(it) { return it.e ? it.q : it.y + '年度 ' + it.ex + '　' + it.q; }
@@ -547,7 +547,7 @@
   segs('fsrc', function (f) { fsrc = f; });
   segs('fst', function (f) { fst = f; });
   function pass(it, f) {
-    return f === 'all' || (f === 'kyotsu' && (it.e ? hasMk(it, '頻出') : !it.c)) || (f === 'center' && (it.e ? hasMk(it, '未出題') : it.c)) || (f === 'ng' && marks[it.id] === 'n') ||
+    return f === 'all' || (f === 'kyotsu' && !it.e) || (f === 'center' && !!it.e) || (f === 'ng' && marks[it.id] === 'n') ||
       (f === 'un' && !marks[it.id]) || (f === 'ngun' && marks[it.id] !== 'y') || (f === 'w2' && qW(it.id) >= 2);
   }
   function stat() {
@@ -621,7 +621,7 @@
     if (!L.length) { var e = document.createElement('div'); e.className = 'empty'; e.textContent = '該当する問題はありません'; M.appendChild(e); }
     var g = null, gens = [];
     L.forEach(function (it) {
-      var gg = it.e ? '演習編（予想問題）' : it.c ? 'センター試験' : '共通テスト';
+      var gg = it.e ? '予想問題（教科書の範囲から）' : '過去問（共通テスト）';
       if (gg !== g) { g = gg; gens.push(el2('grp', gg)); }
       gens.push(cardGen(it));
     });
