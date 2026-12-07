@@ -157,7 +157,7 @@
     } };
 })();
 </script>
-<script>(function(){var ok=false;try{ok=sessionStorage.getItem("pw_化学")==="ok";}catch(e){}try{if(ok)localStorage.setItem("cfc-auth","ok");else ok=localStorage.getItem("cfc-auth")==="ok";}catch(e){}if(!ok){location.replace("/pdf-site/");return;}
+<script>(function(){var ok=false;try{ok=sessionStorage.getItem("pw_化学")==="ok"||sessionStorage.getItem("pw_物理")==="ok";}catch(e){}try{if(ok)localStorage.setItem("cfc-auth","ok");else ok=localStorage.getItem("cfc-auth")==="ok"||localStorage.getItem("ifc-auth")==="ok";}catch(e){}if(!ok){location.replace("/pdf-site/");return;}
 try{var c=JSON.parse(localStorage.getItem("cfc-cfg")||"{}")||{},d=document.documentElement,t=c.th||"light";if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t);if(c.fz)d.style.setProperty("--fz",c.fz);if(window.CFC_OSHI)CFC_OSHI.apply(c);}catch(e){}})();</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#13254a">
@@ -952,6 +952,8 @@ html[data-theme="dark"] .mkb.hin{background:#3b5aa0}
 .updbar button.sec{background:var(--soft);color:var(--ink)}
 .updbar[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.updbar{transition:none}}
+a.act.actl{grid-column:1/-1;text-decoration:none}
+.act .ga2{margin-left:auto;flex:none;color:var(--sub);font-size:16px;padding-left:6px}
 </style>
 </head>
 <body>
@@ -981,6 +983,7 @@ html[data-theme="dark"] .mkb.hin{background:#3b5aa0}
 <button type="button" class="act" id="goReview"><span class="ai">🔁</span><span><b>今日の復習</b><small id="revSub">間違えた記述</small></span><span class="bdg" id="revN"></span></button>
 <button type="button" class="act" id="goStats"><span class="ai">📊</span><span><b>成績</b><small>章別・単元別</small></span></button>
 <button type="button" class="act" id="goCfg"><span class="ai">⚙️</span><span><b>設定</b><small>文字・画面・引き継ぎ</small></span></button>
+<a class="act actl" id="goOther" href="../kyotsu-seigo-info/"><span class="ai">💻</span><span><b>情報Ⅰファイナルチェック</b><small>同じ使い方で，情報Ⅰの○×問題（過去問・予想問題・用語集）</small></span><span class="ga2">→</span></a>
 </div>
 <div class="bknote news" id="newsNote" hidden><span class="bki">📘</span><span class="bkt"><b>NEW　演習編に化学基礎</b>演習編（共通テストの出題を分析した予想問題）に，化学基礎の 61 問を追加しました．上の「演習編」に切り替え，「化学／化学基礎」でコースを選べます．記録や復習は過去問と別に管理されます．</span><span class="bkb"><button type="button" id="newsGo">演習編を開く</button><button type="button" id="newsX" class="sec">閉じる</button></span></div>
 <div class="bknote" id="bkNote" hidden><span class="bki">💾</span><span class="bkt"><b>記録のバックアップ</b><span id="bkText"></span></span><span class="bkb"><button type="button" id="bkGo">書き出す</button><button type="button" id="bkLater" class="sec">あとで</button></span></div>

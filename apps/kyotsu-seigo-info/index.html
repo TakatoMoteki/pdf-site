@@ -157,7 +157,7 @@
     } };
 })();
 </script>
-<script>(function(){var ok=false;try{ok=sessionStorage.getItem("pw_物理")==="ok";}catch(e){}try{if(ok)localStorage.setItem("ifc-auth","ok");else ok=localStorage.getItem("ifc-auth")==="ok";}catch(e){}if(!ok){location.replace("/pdf-site/");return;}
+<script>(function(){var ok=false;try{ok=sessionStorage.getItem("pw_物理")==="ok"||sessionStorage.getItem("pw_化学")==="ok";}catch(e){}try{if(ok)localStorage.setItem("ifc-auth","ok");else ok=localStorage.getItem("ifc-auth")==="ok"||localStorage.getItem("cfc-auth")==="ok";}catch(e){}if(!ok){location.replace("/pdf-site/");return;}
 try{var c=JSON.parse(localStorage.getItem("ifc-cfg")||"{}")||{},d=document.documentElement,t=c.th||"light";if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t);if(c.fz)d.style.setProperty("--fz",c.fz);if(window.CFC_OSHI)CFC_OSHI.apply(c);}catch(e){}})();</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#13254a">
@@ -170,7 +170,7 @@ try{var c=JSON.parse(localStorage.getItem("ifc-cfg")||"{}")||{},d=document.docum
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>情報Ⅰファイナルチェックお試し</title>
-<link rel="stylesheet" href="katex/katex.min.css?v=202612061600">
+<link rel="stylesheet" href="katex/katex.min.css?v=202612072000">
 <style>
 :root{--navy:#13254a;--teal:#1f4e8c;--amber:#d18f1f;--ink:#1f2328;--sub:#5b6270;--line:#e3e6ea;--line2:#cfd5dc;--bg:#f6f7f9;--card:#fff;--soft:#eef1f5;--glass:rgba(255,255,255,.97);--hd:#13254a;--onGold:#13254a;--navyD:#13254a;--ok:#1a7f4b;--ng:#c0392b;--okbg:#e8f5ee;--ngbg:#fbeceb;--fz:1}
 html[data-theme="dark"]{--ink:#e6e8ee;--sub:#9aa2b2;--line:#2c3446;--line2:#3a4357;--bg:#0f1420;--card:#171d2b;--soft:#222a3b;--glass:rgba(23,29,43,.97);--hd:#cdd9f3;--ok:#3fbf7f;--ng:#ff6b5e;--okbg:#14301f;--ngbg:#3a1b1b;--teal:#5b8fd9;--navyD:#2c5394;color-scheme:dark}
@@ -1048,6 +1048,8 @@ html[data-theme="dark"] .ill .a3{fill:#3d5687}html[data-theme="dark"] .ill .a4{f
 .ill .ax{stroke:var(--sub);stroke-width:1.5}.ill .grid{stroke:var(--line);stroke-dasharray:3 3}.ill .grid2{stroke:var(--line);stroke-width:2}
 .ill .smp{stroke:var(--sub);stroke-dasharray:2 3}.ill .mk{fill:var(--hd)}.ill .dot{fill:var(--hd)}.ill .dash{stroke:var(--hd);stroke-dasharray:5 4;fill:none;stroke-width:1.5}
 header.cover::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M0 .5H48M.5 0V48' fill='none' stroke='%23e6e9ef' stroke-width='1'/%3E%3Cpath d='M12 12H30V30H40' fill='none' stroke='%23d5d9e1' stroke-width='1'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%23d5d9e1'/%3E%3Ccircle cx='40' cy='30' r='2' fill='%23d5d9e1'/%3E%3C/svg%3E");background-size:48px 48px}
+a.act.actl{grid-column:1/-1;text-decoration:none}
+.act .ga2{margin-left:auto;flex:none;color:var(--sub);font-size:16px;padding-left:6px}
 </style>
 </head>
 <body>
@@ -1074,12 +1076,13 @@ header.cover::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http
 <button type="button" class="act" id="goStats"><span class="ai">📊</span><span><b>成績</b><small>章別・単元別</small></span></button>
 <button type="button" class="act" id="goCfg"><span class="ai">⚙️</span><span><b>設定</b><small>文字・画面・引き継ぎ</small></span></button>
 <button type="button" class="act actw" id="goGloss"><span class="ai">📖</span><span><b>用語集</b><small><span id="glossN"></span>　さくいん対応・苦手・暗記モード</small></span></button>
+<a class="act actl" id="goOther" href="../kyotsu-seigo/"><span class="ai">⚗️</span><span><b>化学ファイナルチェック</b><small>同じ使い方で，化学の○×問題</small></span><span class="ga2">→</span></a>
 </div>
 <div class="bknote news" id="newsNote" hidden><span class="bki">📘</span><span class="bkt"><b>NEW　演習編（予想問題）</b>教科書の全範囲から，共通テストの出題を踏まえて作った予想問題を追加しました．上の「演習編」に切り替えると解けます．記録や復習は過去問と別に管理されます．</span><span class="bkb"><button type="button" id="newsGo">演習編を開く</button><button type="button" id="newsX" class="sec">閉じる</button></span></div>
 <div class="bknote" id="bkNote" hidden><span class="bki">💾</span><span class="bkt"><b>記録のバックアップ</b><span id="bkText"></span></span><span class="bkb"><button type="button" id="bkGo">書き出す</button><button type="button" id="bkLater" class="sec">あとで</button></span></div>
 <div class="cv-band"></div>
 </div></header>
-<div class="intro"><p id="introP">共通テスト「情報Ⅰ」2025〜2026年度（本試・追試）の過去問をもとにした正誤問題と，教科書の全範囲から作った予想問題　全<span id="nAll">107</span>問（記述 469）．各記述を ○× で判定してから「答え合わせ」．<br><small>予想問題の印　頻出：2025・2026年度の共通テスト（本試・追試の4回）で2回以上出題されたテーマ／未出題：まだ出題されていないテーマ</small></p>
+<div class="intro"><p id="introP">共通テスト「情報Ⅰ」2025〜2026年度（本試・追試）の過去問をもとにした正誤問題と，教科書の全範囲から作った予想問題　全<span id="nAll">137</span>問（記述 619）．各記述を ○× で判定してから「答え合わせ」．<br><small>予想問題の印　頻出：2025・2026年度の共通テスト（本試・追試の4回）で2回以上出題されたテーマ／未出題：まだ出題されていないテーマ</small></p>
 <details><summary>（改）とある問題について</summary>見出しに（改）とある問題は，元の問題の選択肢や関連事項をもとに記述を作り直し，各記述に ○× をつける形式にした改題です．誤りを含む記述の数は問題ごとにばらばらです．</details></div>
 <section class="chsec"><div class="sech">分野を選ぶ</div><div class="chgrid" id="chgrid"></div></section>
 <section class="chsec tsec" id="tsec"><div class="sech">#単元から選ぶ<small>章をまたいで，単元ごとに問題を集めます．いくつでも選べます</small></div><div id="tagwrap"></div></section>
@@ -1206,7 +1209,7 @@ header.cover::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http
 </div></fieldset>
 <fieldset id="oshiSet"><legend>着せ替え</legend>
 <div class="kpv" id="kisePv" aria-hidden="true">
-<div class="kpv-hd"><b>情報Ⅰファイナルチェック</b><span>正誤問題 107題</span></div>
+<div class="kpv-hd"><b>情報Ⅰファイナルチェック</b><span>正誤問題 137題</span></div>
 <div class="kpv-bd">
 <div class="kpv-row"><span class="kpv-ch"><i>4</i><small class="kb2 g-yuki">データ</small>情報通信ネットワークとデータの活用</span><span class="kpv-sb">⌕</span></div>
 <div class="kpv-card">
@@ -1280,16 +1283,16 @@ header.cover::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http
 <div class="gnav"><button type="button" id="gSkip" class="sec">スキップ</button><button type="button" id="gPrev" class="sec" hidden>← 戻る</button><button type="button" id="gNext">次へ →</button></div>
 </div></div>
 
-<script src="katex/katex.min.js?v=202612061600"></script>
-<script src="katex/mhchem.min.js?v=202612061600"></script>
+<script src="katex/katex.min.js?v=202612072000"></script>
+<script src="katex/mhchem.min.js?v=202612072000"></script>
 <script>
 /* 問題データは，開いている側（過去問／演習編）の分だけ読み込む */
 (function () { var e = false; try { e = (JSON.parse(localStorage.getItem('ifc-cfg') || '{}') || {}).src === 'ens'; } catch (x) {}
-  document.write('<script src="' + 'data.js' + '?v=202612061600"><\/script>'); })();
+  document.write('<script src="' + 'data.js' + '?v=202612072000"><\/script>'); })();
 </script>
-<script src="qrcode.js?v=202612061600" defer></script>
-<script src="app.js?v=202612061600"></script>
-<script src="gloss.js?v=202612061600"></script>
-<script src="terms.js?v=202612061600"></script>
+<script src="qrcode.js?v=202612072000" defer></script>
+<script src="app.js?v=202612072000"></script>
+<script src="gloss.js?v=202612072000"></script>
+<script src="terms.js?v=202612072000"></script>
 </body>
 </html>
