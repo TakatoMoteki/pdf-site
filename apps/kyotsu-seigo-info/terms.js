@@ -47,10 +47,9 @@
   function fresh() { STC = null; TQ = ldj('ifc-tq'); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function chLabel(w) { var c = G[w].c; return '第' + c + '章　' + CH[c - 1]; }
-  // 教科書のページ・別名（さくいんの「→」など）
+  // 別名（さくいんの「→」など）・正解数
   function meta(w) {
     var g = G[w], h = '';
-    if (g.p) h += '<span class="tpg">教科書 p.' + esc(g.p) + '</span>';
     if (g.a && g.a.length) h += '<span class="tal">別名：' + g.a.map(esc).join('，') + '</span>';
     var st = stats(w);
     if (st[0] + st[1]) h += '<span class="tst' + (weak(w) ? ' weak' : '') + '">' + (weak(w) ? '苦手　' : '') + '正解 ' + st[0] + '／' + (st[0] + st[1]) + '</span>';
