@@ -2,8 +2,12 @@ name: Deploy PDF Site
 
 on:
   schedule:
-    - cron: '0 15 * * *'  # Once a day at 0:00 JST (15:00 UTC)
+    - cron: '7,37 * * * *'  # 30分ごと
   workflow_dispatch:        # Manual trigger
+
+concurrency:
+  group: pdf-site-deploy
+  cancel-in-progress: false
 
 jobs:
   sync_and_deploy:
@@ -44,6 +48,7 @@ jobs:
             echo "CHANGED=false" >> $GITHUB_ENV
           else
             git commit -m "auto-deploy: $(date '+%Y-%m-%d %H:%M:%S')"
+            git pull --rebase origin main
             git push origin main
             echo "CHANGED=true" >> $GITHUB_ENV
           fi
