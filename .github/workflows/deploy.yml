@@ -14,16 +14,19 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TZ: 'Asia/Tokyo'
+      RCLONE_FAST_LIST: 'true'
+      RCLONE_TRANSFERS: '8'
+      RCLONE_CHECKERS: '16'
     permissions:
       contents: write
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Install Dependencies
+      - name: Install rclone
         run: |
-          sudo apt-get update
-          sudo apt-get install -y rclone ghostscript
+          curl -fsSL https://rclone.org/install.sh | sudo bash > /dev/null
+          rclone version | head -1
 
       - name: Setup rclone config
         env:
@@ -32,11 +35,43 @@ jobs:
           mkdir -p ~/.config/rclone
           echo "$SECRET_RCLONE_CONF" > ~/.config/rclone/rclone.conf
 
+      # 前回ダウンロードしたPDFを復元（変わったファイルだけ取り込むため）
+      - name: Restore Drive cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/gdrive-src
+          key: gdrive-src-${{ github.run_id }}
+          restore-keys: gdrive-src-
+
+      - name: Snapshot before sync
+        run: |
+          mkdir -p ~/gdrive-src
+          echo "BEFORE=$(cd ~/gdrive-src && find . -type f -printf '%P %s %T@\n' | sort | md5sum | cut -d' ' -f1)" >> $GITHUB_ENV
+
+      # 変わったファイルだけDriveから取り込む。失敗したらここで止めて、サイトのPDFには触らない
+      - name: Download changed PDFs from Drive
+        run: |
+          rclone sync "gdrive:GoodNotes/公開フォルダ" ~/gdrive-src \
+            --include "*.pdf" --include "*.PDF" --create-empty-src-dirs --stats-one-line -v 2>&1 | tail -5
+          exit ${PIPESTATUS[0]}
+
       - name: Run Sync and Build
         run: |
           export GITHUB_ACTIONS="true"
           bash gdrive-sync.sh
           bash generate-subject-pages.sh
+
+      - name: Snapshot after sync
+        run: |
+          echo "AFTER=$(cd ~/gdrive-src && find . -type f -printf '%P %s %T@\n' | sort | md5sum | cut -d' ' -f1)" >> $GITHUB_ENV
+
+      # Driveに変化があったときだけキャッシュを保存し直す
+      - name: Save Drive cache
+        if: env.BEFORE != env.AFTER
+        uses: actions/cache/save@v4
+        with:
+          path: ~/gdrive-src
+          key: gdrive-src-${{ github.run_id }}
 
       - name: Commit and Push
         run: |
