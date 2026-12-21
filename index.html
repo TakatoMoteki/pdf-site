@@ -142,6 +142,48 @@ header{animation:fadeDown .9s cubic-bezier(.2,.8,.2,1) both}
   .tile-num { font-size: 11px !important; }
   .tile-cat { font-size: 8px !important; letter-spacing: 0.04em !important; }
 }
+
+/* デザインB：ダーク・グロー */
+:root { --b-bg: #f4f5f9; --b-card: #ffffff; --b-line: rgba(20,22,40,0.12); --b-grid: rgba(20,22,40,0.06); --b-mix: 10%; }
+[data-theme="dark"] { --b-bg: #07080d; --b-card: #0f111e; --b-line: rgba(255,255,255,0.12); --b-grid: rgba(150,160,255,0.06); --b-mix: 16%; }
+body { background-color: var(--b-bg) !important; background-image: linear-gradient(var(--b-grid) 1px, transparent 1px), linear-gradient(90deg, var(--b-grid) 1px, transparent 1px) !important; background-size: 32px 32px !important; }
+header { position: static !important; background: transparent !important; border-bottom: none !important; backdrop-filter: none !important; max-width: 1280px; margin: 0 auto; padding: 44px 72px 0 !important; align-items: center !important; }
+.brand .eyebrow { font-family: "JetBrains Mono", monospace; font-weight: 400; letter-spacing: 0.3em; }
+.brand h1 { font-size: 34px; }
+.brand p { display: inline-block; margin-top: 12px; border: 1px solid var(--b-line); border-radius: 999px; padding: 6px 12px; }
+.theme-toggle { border-radius: 12px; background: transparent; border-color: var(--b-line); }
+.container { max-width: 1280px !important; padding: 36px 72px 56px !important; display: flex; flex-direction: column; }
+.lede { order: 2; margin: 28px 0 0 !important; max-width: none; font-size: 13px; }
+.grid { gap: 24px !important; }
+.tile { aspect-ratio: auto !important; min-height: 500px; border-radius: 24px; padding: 30px; border: 1px solid var(--b-line); box-shadow: none; background: linear-gradient(160deg, color-mix(in srgb, var(--tile-accent) var(--b-mix), transparent), var(--b-card) 55%); }
+.tile::after { display: none; }
+.tile:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--tile-accent) 60%, transparent); box-shadow: 0 0 44px -10px var(--tile-accent); }
+.tile-num, .tile-cat { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.06em; color: var(--tile-accent); }
+.tile-symbol { font-size: 96px !important; letter-spacing: -0.05em; text-shadow: 0 0 32px color-mix(in srgb, var(--tile-accent) 70%, transparent); }
+[data-theme="light"] .tile-symbol { text-shadow: none; }
+.tile-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.tile-name { font-size: 28px; }
+.tile-en { font-size: 13px; margin-top: 4px; }
+.tile-pill { font-size: 13px; color: var(--tile-accent); border: 1px solid color-mix(in srgb, var(--tile-accent) 45%, transparent); border-radius: 999px; padding: 8px 14px; white-space: nowrap; }
+@media (max-width: 900px) {
+  header { padding: 24px 20px 0 !important; }
+  .container { padding: 24px 20px 40px !important; }
+  .tile { min-height: 360px; padding: 22px; }
+  .tile-symbol { font-size: 60px !important; }
+  .tile-foot { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 600px) {
+  header { padding: 18px 14px 0 !important; }
+  .brand h1 { font-size: 24px; }
+  .container { padding: 18px 12px 32px !important; }
+  .grid { gap: 8px !important; }
+  .tile { min-height: 168px !important; padding: 12px !important; border-radius: 16px !important; }
+  .tile-symbol { font-size: 30px !important; }
+  .tile-num, .tile-cat { font-size: 9px !important; letter-spacing: 0 !important; }
+  .tile-name { font-size: 16px !important; }
+  .tile-pill { font-size: 10px; padding: 4px 8px; }
+  .lede { font-size: 12px; margin-top: 16px !important; }
+}
 </style>
 </head>
 <body>
@@ -154,7 +196,7 @@ header{animation:fadeDown .9s cubic-bezier(.2,.8,.2,1) both}
     <button class="theme-toggle" id="theme-toggle" title="テーマ切り替え">🌙</button>
   </header>
   <div class="container">
-    <p class="lede">授業プリント・確認テストのアーカイブ。科目を選んでパスワードを入力してください。</p>
+    <p class="lede">科目を選ぶと、登録済みの端末は Face ID、そのほかはパスワードで開きます。情報はそのまま開けます。</p>
     <div class="grid" id="folders"><div class="empty"><span class="spinner"></span></div></div>
   </div>
 
@@ -295,11 +337,13 @@ header{animation:fadeDown .9s cubic-bezier(.2,.8,.2,1) both}
           var cls = { '物理': 'phys', '化学': 'chem', '情報': 'info' }[f.name] || 'chem';
           var sym = SYMBOLS[f.name] || f.name.charAt(0);
           var en = EN[f.name] || '';
-          var num = String(f.totalFiles).padStart(2, '0');
+          var num = f.totalFiles + ' PDF';
+          var nsub = f.subs ? f.subs.length : 0;
+          var pill = !HASHES[f.name] ? 'そのまま開く' : (hasFaceID(f.name) ? 'Face ID で開く' : 'パスワードで開く');
           return '<button class="tile ' + cls + '" onclick="tryOpen(\'' + f.name + '\')">' +
-            '<div class="tile-top"><span class="tile-num">' + num + '</span><span class="tile-cat">' + (f.subs ? f.subs.length : 0) + ' categories</span></div>' +
+            '<div class="tile-top"><span class="tile-num">' + num + '</span><span class="tile-cat">' + nsub + (nsub === 1 ? ' CATEGORY' : ' CATEGORIES') + '</span></div>' +
             '<div class="tile-symbol">' + sym + '</div>' +
-            '<div class="tile-foot"><div class="tile-name">' + f.name + '</div><div class="tile-en">' + en + '</div></div>' +
+            '<div class="tile-foot"><div><div class="tile-name">' + f.name + '</div><div class="tile-en">' + en + '</div></div><span class="tile-pill">' + pill + '</span></div>' +
             '</button>';
         }).join('');
       } catch(e) { document.getElementById('folders').innerHTML = '<div class="empty">読み込みに失敗しました</div>'; }
