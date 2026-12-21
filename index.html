@@ -184,6 +184,25 @@ header { position: static !important; background: transparent !important; border
   .tile-pill { font-size: 10px; padding: 4px 8px; }
   .lede { font-size: 12px; margin-top: 16px !important; }
 }
+
+/* はみ出し防止：カードの幅に合わせて文字の大きさを自動調整 */
+.tile { container-type: inline-size; min-width: 0; }
+.tile-top { flex-wrap: wrap; gap: 2px 8px; }
+.tile-num, .tile-cat { font-size: max(9px, min(12px, 5.6cqi)) !important; letter-spacing: 0.04em !important; white-space: nowrap; }
+.tile-symbol { font-size: min(96px, 31cqi) !important; white-space: nowrap; }
+.tile-name { font-size: max(15px, min(28px, 13cqi)) !important; white-space: nowrap; }
+.tile-en { font-size: min(13px, 6cqi); }
+.tile-foot { min-width: 0; }
+.tile-pill { font-size: max(9px, min(13px, 6.4cqi)) !important; padding: 0.5em 0.8em !important; max-width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; }
+@container (max-width: 300px) {
+  .tile-foot { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+@container (max-width: 180px) {
+  .tile-en { display: none; }
+}
+@container (max-width: 86px) {
+  .tile-pill { display: none; }
+}
 </style>
 </head>
 <body>
