@@ -91,6 +91,42 @@ while read rel_folder; do
   done
 done < "$TRACK_FILE"
 
+# Step 2b: 科目フォルダの直下に置いたPDFは「プリント」カテゴリとして公開する
+ROOT_CAT="プリント"
+for subj_dir in "$GDRIVE_LOCAL"/*/; do
+  [ -d "$subj_dir" ] || continue
+  subject=$(basename "$subj_dir")
+  dst_sub="$DEST_DIR/$subject/$ROOT_CAT"
+  if [ -d "$subj_dir$ROOT_CAT" ]; then
+    log "注意: $subject に「$ROOT_CAT」フォルダがあるため、直下のPDFは公開しません"
+    continue
+  fi
+  keep_list=$(mktemp)
+  find "$subj_dir" -mindepth 1 -maxdepth 1 -type f \( -name "*.pdf" -o -name "*.PDF" \) | while read src_pdf; do
+    raw_filename=$(basename "$src_pdf")
+    clean_name=$(echo "$raw_filename" | sed 's/\.pdf\.pdf$/.pdf/i' | perl -CS -MUnicode::Normalize -pe 's/[\x{10000}-\x{10FFFF}\x{25FB}\x{FE0F}]//g; $_=NFC($_)')
+    echo "$clean_name" >> "$keep_list"
+    mkdir -p "$dst_sub"
+    dst_pdf="$dst_sub/$clean_name"
+    if [ -f "$dst_pdf" ] && [ "$(get_file_mtime "$src_pdf")" -eq "$(get_file_mtime "$dst_pdf")" ]; then
+      continue
+    fi
+    log "処理中: $subject/$ROOT_CAT/$clean_name (from $raw_filename)"
+    cp -p "$src_pdf" "$dst_pdf"
+  done
+  # Driveの直下から消えたPDFはサイトからも消す
+  if [ -d "$dst_sub" ]; then
+    find "$dst_sub" -maxdepth 1 -type f \( -name "*.pdf" -o -name "*.PDF" \) | while read dst_pdf; do
+      if ! grep -qxF "$(basename "$dst_pdf")" "$keep_list"; then
+        log "削除: $subject/$ROOT_CAT/$(basename "$dst_pdf")"
+        rm "$dst_pdf"
+      fi
+    done
+    rmdir "$dst_sub" 2>/dev/null
+  fi
+  rm -f "$keep_list"
+done
+
 # Step 3: 以前存在したが今はないフォルダを削除
 if [ -f "$TRACK_FILE.prev" ]; then
   while read old_folder; do
