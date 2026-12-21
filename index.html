@@ -17,6 +17,7 @@
       --grid: rgba(20,22,40,0.09); --line: #e8e6df;
       --phys: #2d5fd6; --phys-soft: rgba(45,95,214,0.08);
       --chem: #d6452f; --chem-soft: rgba(214,69,47,0.08);
+      --info: #0f8f6e; --info-soft: rgba(15,143,110,0.08);
       --shadow: 0 2px 12px rgba(20,22,40,0.05);
       --shadow-lift: 0 18px 48px rgba(20,22,40,0.14);
     }
@@ -25,6 +26,7 @@
       --grid: rgba(180,190,255,0.085); --line: #262838;
       --phys: #6f9bff; --phys-soft: rgba(111,155,255,0.12);
       --chem: #ff7a64; --chem-soft: rgba(255,122,100,0.12);
+      --info: #3fd6a8; --info-soft: rgba(63,214,168,0.12);
       --shadow: 0 2px 12px rgba(0,0,0,0.3);
       --shadow-lift: 0 18px 48px rgba(0,0,0,0.55);
     }
@@ -61,6 +63,7 @@
     .tile-en { font-family: "Space Grotesk", monospace; font-size: 12px; color: var(--ink-soft); margin-top: 2px; letter-spacing: 0.05em; }
     .phys { --tile-accent: var(--phys); --tile-soft: var(--phys-soft); }
     .chem { --tile-accent: var(--chem); --tile-soft: var(--chem-soft); }
+    .info { --tile-accent: var(--info); --tile-soft: var(--info-soft); }
     .empty { padding: 80px; text-align: center; color: var(--ink-soft); grid-column: 1/-1; }
     .pw-overlay { display: none; position: fixed; inset: 0; background: rgba(8,9,14,0.55); z-index: 300; justify-content: center; align-items: center; backdrop-filter: blur(10px); }
     .pw-overlay.active { display: flex; }
@@ -208,8 +211,8 @@ header{animation:fadeDown .9s cubic-bezier(.2,.8,.2,1) both}
       '物理': '274a1b38a32eef13745aa50845af2f5df301fba363d7e63a5267efbedab306be',
       '化学': '94680fd24bf04a3e411f3772c611057d39a3f67999858aa768fb927225542300'
     };
-    var SYMBOLS = { '物理': 'Phys', '化学': 'Chem' };
-    var EN = { '物理': 'Physics', '化学': 'Chemistry' };
+    var SYMBOLS = { '物理': 'Phys', '化学': 'Chem', '情報': 'Info' };
+    var EN = { '物理': 'Physics', '化学': 'Chemistry', '情報': 'Informatics' };
 
     async function sha256(str) {
       var buf = new TextEncoder().encode(str);
@@ -272,8 +275,10 @@ header{animation:fadeDown .9s cubic-bezier(.2,.8,.2,1) both}
         document.getElementById('update-time').textContent = 'updated ' + data.updated;
         var el = document.getElementById('folders');
         if (!data.folders || data.folders.length === 0) { el.innerHTML = '<div class="empty">フォルダがありません</div>'; return; }
-        el.innerHTML = data.folders.map(function(f) {
-          var cls = f.name === '物理' ? 'phys' : 'chem';
+        var ORDER = ['物理', '化学', '情報'];
+        function rank(n){ var i = ORDER.indexOf(n); return i < 0 ? 99 : i; }
+        el.innerHTML = data.folders.slice().sort(function(a, b){ return rank(a.name) - rank(b.name); }).map(function(f) {
+          var cls = { '物理': 'phys', '化学': 'chem', '情報': 'info' }[f.name] || 'chem';
           var sym = SYMBOLS[f.name] || f.name.charAt(0);
           var en = EN[f.name] || '';
           var num = String(f.totalFiles).padStart(2, '0');
@@ -287,6 +292,7 @@ header{animation:fadeDown .9s cubic-bezier(.2,.8,.2,1) both}
     }
 
     function tryOpen(subject) {
+      if (!HASHES[subject]) { proceed(subject); return; }  // パスワードなしの科目（情報）
       if (sessionStorage.getItem('pw_' + subject) === 'ok') { proceed(subject); return; }
       // Face ID登録済みなら画面を出さず、その場で即起動
       if (hasFaceID(subject)) { doFaceID(subject); return; }

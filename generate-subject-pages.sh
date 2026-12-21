@@ -148,6 +148,8 @@ for subject_dir in "$PDFS_DIR"/*/; do
   # 科目別カラー＆シンボル
   if [ "$subject" = "物理" ]; then
     accent_l="#2d5fd6"; accent_d="#6f9bff"; soft_l="rgba(45,95,214,0.08)"; soft_d="rgba(111,155,255,0.12)"; symbol="Phys"
+  elif [ "$subject" = "情報" ]; then
+    accent_l="#0f8f6e"; accent_d="#3fd6a8"; soft_l="rgba(15,143,110,0.08)"; soft_d="rgba(63,214,168,0.12)"; symbol="Info"
   else
     accent_l="#d6452f"; accent_d="#ff7a64"; soft_l="rgba(214,69,47,0.08)"; soft_d="rgba(255,122,100,0.12)"; symbol="Chem"
   fi
@@ -158,6 +160,8 @@ for subject_dir in "$PDFS_DIR"/*/; do
     EXTRA_LINKS_JS='[{name:"化学ファイナルチェックお試し",desc:"化学・化学基礎 368題",url:"../apps/kyotsu-seigo/",cls:"fc",icon:"C"}]'
   elif [ "$subject" = "物理" ]; then
     EXTRA_LINKS_JS='[{name:"情報Ⅰファイナルチェックお試し",desc:"情報Ⅰ 過去問43題・予想問題163題",url:"../apps/kyotsu-seigo-info/",cls:"fc",icon:"I"}]'
+  elif [ "$subject" = "情報" ]; then
+    EXTRA_LINKS_JS='[{name:"情報Ⅰファイナルチェックお試し",desc:"情報Ⅰ 過去問43題・予想問題163題",url:"../apps/kyotsu-seigo-info/",cls:"fc",icon:"I"}]'
   else
     EXTRA_LINKS_JS='[]'
   fi
@@ -167,6 +171,9 @@ for subject_dir in "$PDFS_DIR"/*/; do
   BG_CSS="body{background:transparent !important;}body::before{content:'';position:fixed;inset:0;z-index:-2;background-position:center;background-size:cover;background-repeat:no-repeat;}html[data-theme=\"light\"] body::before{background-image:url('${SITE_URL}/assets/${slug}-bg-l.jpg');}html[data-theme=\"dark\"] body::before{background-image:url('${SITE_URL}/assets/${slug}-bg-d.jpg');}body::after{content:'';position:fixed;inset:0;z-index:-1;}html[data-theme=\"light\"] body::after{background:rgba(255,255,255,0.38);}html[data-theme=\"dark\"] body::after{background:rgba(7,8,18,0.74);}html[data-theme=\"light\"]{--surface:rgba(255,255,255,0.78);}html[data-theme=\"dark\"]{--surface:rgba(22,24,42,0.10);--line:rgba(255,255,255,0.14);}header{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);}.pdf-item,.cat-card{-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);}html[data-theme=\"light\"] .pdf-item,html[data-theme=\"light\"] .cat-card{border:1px solid rgba(20,22,40,0.18);box-shadow:0 4px 16px rgba(20,22,40,0.14);}html[data-theme=\"dark\"] .pdf-item,html[data-theme=\"dark\"] .cat-card{border:1px solid rgba(255,255,255,0.16);box-shadow:0 6px 20px rgba(0,0,0,0.45);}"
 
   PW_CHECK='var PW_KEY="pw_'"$subject"'";function checkAuth(){if(sessionStorage.getItem(PW_KEY)!=="ok"){location.href="../";return false;}return true;}'
+  # パスワード未設定の科目（情報）は誰でも開ける。背景画像もまだ無いので方眼紙のまま
+  if [ -z "$hash" ]; then PW_CHECK='function checkAuth(){return true;}'; fi
+  if [ "$subject" = "情報" ]; then BG_CSS=""; fi
 
   # ── 不要になった旧カテゴリのHTMLを削除 ──
   for html_sub_dir in "$SITE_DIR/$subject"/*/; do
