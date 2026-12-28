@@ -8,13 +8,32 @@ cd "$(dirname "$0")"
 SITE_DIR="$(pwd)"
 GDRIVE_LOCAL="/Users/takato/Library/CloudStorage/GoogleDrive-g.lambdag.8pigt@gmail.com/マイドライブ/GoodNotes/公開フォルダ"
 
+# 情報だけは「公開フォルダ」ではなく「サイト公開用/情報」から公開する（公開フォルダ/情報 は個人用でサイトに出さない）
+JOHO="情報"
+JOHO_LOCAL="$(dirname "$GDRIVE_LOCAL")/サイト公開用/$JOHO"
+JOHO_OK=1
+
 # GitHub Actions上ではMacのフォルダが無いので、rcloneでDriveから取得したフォルダを使う
 if [ "$GITHUB_ACTIONS" = "true" ]; then
   GDRIVE_LOCAL="$HOME/gdrive-src"
   mkdir -p "$GDRIVE_LOCAL"
   rclone sync "gdrive:GoodNotes/公開フォルダ" "$GDRIVE_LOCAL" \
     --include "*.pdf" --include "*.PDF" --create-empty-src-dirs
+  JOHO_LOCAL="$HOME/gdrive-joho/$JOHO"
+  mkdir -p "$JOHO_LOCAL"
+  rclone sync "gdrive:GoodNotes/サイト公開用/$JOHO" "$JOHO_LOCAL" \
+    --include "*.pdf" --include "*.PDF" --create-empty-src-dirs || JOHO_OK=0
 fi
+[ -d "$JOHO_LOCAL" ] || JOHO_OK=0
+
+# 科目（または 科目/カテゴリ）の取り込み元フォルダを返す
+src_path() {
+  case "$1" in
+    "$JOHO")   echo "$JOHO_LOCAL" ;;
+    "$JOHO"/*) echo "$JOHO_LOCAL/${1#*/}" ;;
+    *)         echo "$GDRIVE_LOCAL/$1" ;;
+  esac
+}
 DEST_DIR="$SITE_DIR/pdfs"
 TRACK_FILE="$SITE_DIR/gdrive-folders.txt"
 LOG_FILE="$SITE_DIR/gdrive-sync.log"
@@ -43,13 +62,24 @@ fi
 find "$GDRIVE_LOCAL" -mindepth 2 -maxdepth 2 -type d | while read sub_dir; do
   subject=$(basename "$(dirname "$sub_dir")")
   subname=$(basename "$sub_dir")
+  [ "$subject" = "$JOHO" ] && continue
   echo "$subject/$subname" >> "$TRACK_FILE"
 done
+if [ "$JOHO_OK" = 1 ]; then
+  mkdir -p "$DEST_DIR/$JOHO"
+  find "$JOHO_LOCAL" -mindepth 1 -maxdepth 1 -type d | while read sub_dir; do
+    echo "$JOHO/$(basename "$sub_dir")" >> "$TRACK_FILE"
+  done
+else
+  log "注意: サイト公開用/$JOHO を読めないため、$JOHO は前回のままにします"
+  grep "^$JOHO/" "$TRACK_FILE.prev" 2>/dev/null >> "$TRACK_FILE"
+fi
 
 # Step 2: PDFのサニタイズ＆ミラーリング
 log "PDFサニタイズ & コピー..."
 while read rel_folder; do
-  src_sub="$GDRIVE_LOCAL/$rel_folder"
+  [ "$JOHO_OK" != 1 ] && [ "${rel_folder%%/*}" = "$JOHO" ] && continue
+  src_sub="$(src_path "$rel_folder")"
   dst_sub="$DEST_DIR/$rel_folder"
   mkdir -p "$dst_sub"
 
@@ -93,9 +123,12 @@ done < "$TRACK_FILE"
 
 # Step 2b: 科目フォルダの直下に置いたPDFは「プリント」カテゴリとして公開する
 ROOT_CAT="プリント"
-for subj_dir in "$GDRIVE_LOCAL"/*/; do
+for subj_dir in "$GDRIVE_LOCAL"/*/ "$JOHO_LOCAL/"; do
   [ -d "$subj_dir" ] || continue
   subject=$(basename "$subj_dir")
+  if [ "$subject" = "$JOHO" ]; then
+    [ "$subj_dir" = "$JOHO_LOCAL/" ] && [ "$JOHO_OK" = 1 ] || continue
+  fi
   dst_sub="$DEST_DIR/$subject/$ROOT_CAT"
   if [ -d "$subj_dir$ROOT_CAT" ]; then
     log "注意: $subject に「$ROOT_CAT」フォルダがあるため、直下のPDFは公開しません"
